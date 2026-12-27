@@ -69,6 +69,7 @@ aside>.hot{width:100%}
 .mint{color:#84f1d2}.coral{color:#ff9d91}.gold{color:#ffd58a}
 .turnTitle{display:block;color:#84f1d2;font-size:clamp(16px,2.4vw,25px);font-weight:750;letter-spacing:0;font-family:system-ui;line-height:1.1}
 .turnState{display:block;margin-top:2px}
+.resultTitle{display:block;font-size:clamp(16px,2.4vw,25px);font-weight:750;letter-spacing:0;font-family:system-ui;line-height:1.1}
 .fronts div{border-radius:5px;font:14px/1.35 system-ui;padding:7px 12px}
 .fronts strong{font-size:16px}.fronts span{font-size:13px;color:#bfd2df}.fronts strong span{float:right}.fronts i{font-weight:700;font-style:normal}
 .key,.legend,#feed{font:13px/1.45 system-ui;color:#bdd0dc}
@@ -1340,7 +1341,7 @@ function command(u,v,moves){
  const state=w.h<=0?'Down':active?u.ap+' AP':end?w.h+' HP':w.done?'Spent':w.used?(counter?'Counter':'Used'):'Ready'
  return btn(unitCode(w)+' · '+state,'clickTile('+w.p+')',active?'active':'',!available)
  }).join('')
- if(end)return '<b>DEBRIEF</b><h2>'+alive(false).length+' / '+picks.length+' survived</h2><p>'+alive(false).map(w=>displayName(w)+' · '+w.h+' HP').join('<br>')+'</p>'+btn('Retry mission','start()','hot')
+ if(end)return '<b class=resultTitle>'+(end==='Domination victory'?'Victory':end==='Draw'?'Draw':'Defeat')+'</b><h2>'+alive(false).length+' / '+picks.length+' survived</h2><p>'+alive(false).map(w=>displayName(w)+' · '+w.h+' HP').join('<br>')+'</p>'+btn('Retry mission','start()','hot')
  if(busy)return '<b class=coral>'+(redCounter?'ENEMY COUNTERACTION':paired?'ENEMY GROUP FOLLOW-UP':'ENEMY TURN')+'</b><h2>'+displayName(v)+'</h2><p>Enemy activating.'+(v.focus?' ◎ Focused Fire active':'')+'</p>'
  const inspecting=v!==u
  const blocked=alive(true).filter(w=>protectedFrom(w,u.p)&&dist(w.p,u.p)<=reach(u.t,u.p,w.p)&&clear(u.p,w.p))
