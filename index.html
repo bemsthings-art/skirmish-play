@@ -11,7 +11,6 @@
 :is(.legal,.relay,.sel,.tile:hover,.tile:focus-visible):before{inset:6%}
 .tile:hover,.tile:focus-visible{--edge:white}
 .danger:after{background:repeating-linear-gradient(45deg,#ff613970 0 3px,transparent 3px 8px)}
-.tile i{position:absolute;bottom:23%;left:18%;height:3%;background:currentColor}
 .tile span{display:block;font:clamp(8px,1.8cqw,12px) monospace}
 .tile em{position:absolute;top:10%;left:0;width:100%;font:normal 1.6cqw monospace;color:#fac867}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}summary{cursor:pointer;color:#88ebcb}footer{margin:17px 0;color:#adbcc6}#feed{font:13px/1.6 monospace;color:#b4c6ce;margin-top:12px}.card{margin:9px 0}.card button{width:36px}.card strong{flex:1}h2{margin:8px 0}#info{min-height:62px;color:#f8d18b;font-size:14px}@media(max-width:760px){main{grid-template-columns:1fr}.tile span{font-size:9px}.panel{padding:12px}}
@@ -24,7 +23,6 @@
 .tile.forecast.relay:before{inset:9%}
 .tile .pressure{display:block;font:bold clamp(7px,1.53cqw,11px) monospace;letter-spacing:0;color:#e4e8ee}
 .tile:has(.pressure){line-height:1.05}
-.tile i{bottom:18%;left:22%;max-width:56%}
 .tile em{top:8%;font-size:1.4cqw}
 .intel{border-left:2px solid #b595ec;padding:8px;background:#281f38;color:#d6cbeb;font-size:12px}
 .intel .row{gap:3px;margin:6px 0;justify-content:start}.intel button{font-size:12px;padding:5px}
@@ -59,12 +57,18 @@ main{grid-template-columns:minmax(0,1fr) 334px;align-items:start;gap:18px}
 .card{margin:0 0 10px}.card small{display:block;margin-top:8px;color:#c3d7e2;font:13px system-ui;letter-spacing:0}
 .card b{width:32px;font:bold 17px system-ui}.card strong{font-size:17px}
 .card .role{display:block;margin:8px 0 0;color:#d5e4ea;font:14px/1.4 system-ui;letter-spacing:0}
+.unitcard{margin:8px 0 10px;padding:10px;background:#111f2a;border:1px solid #2b414e;border-radius:9px}
+.unitcard b{width:auto;font:bold 17px system-ui}
+.unitcard small{display:block;margin-top:8px;color:#c3d7e2;font:13px system-ui;letter-spacing:0}
+.unitcard .ap{margin-left:8px}
 .deploy{margin:10px 0}.deploy .row{border-bottom:1px solid #314450;padding:6px 0}.deploy span{color:#bfced6}
 aside>.hot{width:100%}
 .scorebar,.key,.ends{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .scorebar{margin-bottom:9px}.scorebar h2{line-height:1.1}.score{font-size:clamp(16px,2.4vw,25px);font-weight:750}
 .goal{text-align:right}
 .mint{color:#84f1d2}.coral{color:#ff9d91}.gold{color:#ffd58a}
+.turnTitle{display:block;color:#84f1d2;font-size:clamp(16px,2.4vw,25px);font-weight:750;letter-spacing:0;font-family:system-ui;line-height:1.1}
+.turnState{display:block;margin-top:2px}
 .fronts div{border-radius:5px;font:14px/1.35 system-ui;padding:7px 12px}
 .fronts strong{font-size:16px}.fronts span{font-size:13px;color:#bfd2df}.fronts strong span{float:right}.fronts i{font-weight:700;font-style:normal}
 .key,.legend,#feed{font:13px/1.45 system-ui;color:#bdd0dc}
@@ -78,6 +82,12 @@ aside>.hot{width:100%}
 .tile.claimEnemy:not(.ally,.enemy,.legal){--face:#572831;color:#ffada2}
 .tile.sel{--edge:white;--face:#16564d}
 .tile.legal{--edge:#b1ffdc}.tile.legal:before{inset:7%}
+@keyframes confirmPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.4)}}
+@keyframes confirmRim{0%,100%{inset:7%}50%{inset:3%}}
+.tile.confirming{animation:confirmPulse 1.15s ease-in-out infinite}
+.tile.confirming:before{animation:confirmRim 1.15s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.tile.confirming,.tile.confirming:before{animation:none}.tile.confirming:before{inset:4%}}
+.ends .hot{min-width:5.5em;background:#88ebcb;border-color:#88ebcb;color:#102622}
 .tile em{top:7%;left:42%;font-size:1.35cqw}
 .squad{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0}
 .squad button{padding:6px;font-size:12px;flex:auto}
@@ -86,19 +96,27 @@ aside>.hot{width:100%}
 #info{min-height:0;color:#c0d4df;font-size:13px;line-height:1.6}
 .actions button{display:flex;justify-content:space-between;align-items:center;padding:10px 8px}
 .actions span{font-size:11px;font-weight:500}
+.actions .hot{background:#1c303d;color:#eaf3f4;border-color:#88ebcb;box-shadow:inset 0 0 0 1px #88ebcb}
+.actions .hot span{color:#88ebcb}
 button:disabled{opacity:1;color:#879da9;background:#14212c;border-color:#2b3d49}
 .advice{padding:8px 10px;background:#0b1822;border-radius:5px;color:#e6d5aa;font-size:14px}
-.ends,.inspect,#exposure{margin:10px 0 0}.finish{flex:1;border-color:#8199ad}
+.ends,.inspect,#exposure{margin:10px 0 0}.finish{flex:1;background:#d64545;border-color:#d64545;color:#fff}
 .inspect strong{display:block;margin:6px 0}
-@media(max-width:760px){main{grid-template-columns:1fr}.fronts div{font-size:12px;padding:6px}.fronts strong{font-size:14px}.scorebar{flex-wrap:wrap}.legend{font-size:12px}#feed{max-height:42px;overflow:auto}body{padding:0 9px}.actions{grid-template-columns:repeat(3,1fr)}.actions button{font-size:13px;padding:8px 5px}.tile i{bottom:15%}}
+@media(max-width:760px){main{grid-template-columns:1fr}.fronts div{font-size:12px;padding:6px}.fronts strong{font-size:14px}.scorebar{flex-wrap:wrap}.legend{font-size:12px}#feed{max-height:42px;overflow:auto}body{padding:0 9px}.actions{grid-template-columns:repeat(3,1fr)}.actions button{font-size:13px;padding:8px 5px}}
 @media(max-width:540px){.goal{width:100%;text-align:left}.goal br{display:none}.goal br:after{content:' '}.fronts strong span{display:none}.fronts div{font-size:11px}.fronts span{font-size:11px}.card small{font-size:12px}.actions span{display:block}.actions button{display:block}.key,.cyan{font-size:12px}.tile span{font-size:2cqw}.tile{font-size:2.6cqw}}
 .statTip{cursor:help;text-decoration:underline dotted #94b8c4;text-underline-offset:3px;display:inline-block}
 .statTip:hover,.statTip:focus-visible{color:#fff;background:#294659;border-radius:3px;outline:1px solid #75dfce}
 #statBubble{position:fixed;z-index:9999;pointer-events:none;width:max-content;max-width:min(320px,calc(100vw - 16px));background:#effbf9;color:#102432;padding:10px 13px;border-radius:7px;box-shadow:0 5px 24px #0009;font:500 14px/1.45 system-ui;white-space:pre-line}
+#statBubble ul{margin:0;padding-left:1.15em;white-space:normal}
+#statBubble li{margin:2px 0}
 
 .tile.traveller{z-index:10;pointer-events:none;--edge:#c0fff0;--face:#155949;color:#edfff9}
 .tile.traveller.enemy{--edge:#ffc6b8;--face:#753335;color:#fff2ea}
 .tile.traveller:before{inset:6%}
+.shotbeam{position:absolute;height:5px;transform-origin:0 50%;border-radius:3px;pointer-events:none;z-index:12;background:linear-gradient(90deg,var(--beam),#fff);box-shadow:0 0 10px var(--beam)}
+.hitpip{position:absolute;z-index:13;pointer-events:none;transform:translate(-50%,-80%);font:750 16px/1 system-ui;color:#fff;text-shadow:0 1px 4px #041018}
+.tile.hitflash{--edge:#fff!important;z-index:11}
+.tile.fightbump{z-index:11}
 .tile.waypoint:after{background:var(--trail);inset:42%;border-radius:50%}
 .tile.arrival{--edge:var(--trail)!important}
 .tile.arrival:before{inset:7%}
@@ -168,7 +186,8 @@ button:disabled{opacity:1;color:#879da9;background:#14212c;border-color:#2b3d49}
 @media(max-width:640px){.cheatsheet .sheet{grid-template-columns:1fr}}
 @media(max-width:800px){.builder{grid-template-columns:1fr}.builder .card{margin-bottom:6px}.builder .stage{padding:10px}}
 .tile .cloak{position:absolute;top:29%;right:5%;background:#101929;color:#91fffa;font:700 clamp(8px,1.5cqw,13px)/1.1 monospace;border-radius:50%;padding:1px}
-.actions .cloakBtn{grid-column:1/-1;color:#91fffa;border-color:#467d85}
+.actions .cloakBtn{color:#91fffa;border-color:#467d85}
+.actions .hot.cloakBtn{color:#eaf3f4;border-color:#88ebcb}
 .labguide{background:#112431;border:1px solid #4d7a78;padding:14px 18px;border-radius:8px;margin:10px 0 14px}.labpeek{font:12px/1.55 system-ui;color:#c8dbe6;background:#112431;border:1px solid #365569;padding:9px 12px;border-radius:8px;margin:7px 0}.tile .altitude,.tile .access{position:absolute;pointer-events:none;color:#e3ccff;font:800 clamp(8px,1.45cqw,12px)/1 monospace;top:9%;left:50%;transform:translateX(-50%);text-shadow:0 1px 2px black}.tile .dug{color:#84ffe1}.tile .access{color:#ffe594;transform:translate(-50%,-50%);font-size:1.7cqw}.tile:has(.altitude) em{left:12%;top:40%}.tile:not(.enemy,.ally,.wall,.legal,.relay,.danger,.forecast):has(.altitude){--face:#392e57}.tile:not(.enemy,.ally,.wall,.legal,.relay,.danger,.forecast):has(.dug){--face:#12433e}.tile:has(.altitude):not(.ally,.enemy) .altitude{top:13%}.missions .hot{border-color:#8ff9d3}.labpeek b{color:#fff}.labguide>b{display:block;font:700 30px/1.2 system-ui;letter-spacing:-1px;color:#eaf3f4}.labguide ul{margin:8px 0 0;padding-left:1.2em;color:#c8dbe6;font:15px/1.45 system-ui;letter-spacing:0}.labguide li{margin:2px 0}
 .tile .altitude{white-space:nowrap;font-family:Arial,sans-serif;font-weight:900;letter-spacing:-.07em;pointer-events:none}.tile .owalert{position:absolute;left:12%;top:35%;font:bold 1em monospace;background:#ffc85d;color:#131b29;border-radius:50%;padding:0 3px}.panel:has([role=alert]){border:2px solid #ffc85d}</style>
 <header><b>◈ &nbsp; SKIRMISH &nbsp; / &nbsp; SWITCHYARD · 0.3.30</b><small><span id="missionName">DOMINATION</span> &nbsp; · &nbsp; OFFLINE</small></header>
@@ -180,19 +199,21 @@ button:disabled{opacity:1;color:#879da9;background:#14212c;border-color:#2b3d49}
 <button id="exportNow" onclick="downloadLog(historyList[0])" disabled>Export battle log</button></div>
 <div id="app"></div>
 <details><summary>Field manual · controls and rules</summary>
-<p>Before battle, select a friendly token or roster button. Choose a green starting hex to move or swap. Reset positions restores squad order. Retry keeps your formation.<br>Select a green unit, then an action and a highlighted hex. Switching is free until you spend AP. Select enemies to preview movement, charges, withdrawal, firing lanes and melee. Violet shows capability from their current position, including empty attack hexes. The unit panel shows incoming pressure against resistance. PC means Point Control. The score forecast assumes no further moves or strike casualties. Hover for damage previews. A white rim marks your selected unit. A dot marks a ready unit, + a counteraction. Bars show health.</p>
-<p><b>Directional cover</b> Occupy a hex with cyan bars. Barricade size and chassis determine protection. Damage is reduced to a minimum of 1 per shot. Protection extends 60° either side of the marked direction, including the boundary. Flank or rear shots, melee and strikes bypass it. Bars do not block movement or sight. Shoot displays damage on targets. Movement previews account for enemies repositioning around cover.</p><p>Each hex has up to six neighbours. Rows 2, 4, 6 and 8 shift right. Range counts hex steps. Shots crossing a wall interior are blocked. A shot along a wall edge is clear unless both sides are walled. Both sides slide along a legal route to the outlined destination. Your system’s reduced motion setting skips the slide. Move up to 3 hexes (4 for Atlas) without entering engagement. Charge up to 3, stopping on first contact. Fight separately. Withdraw up to 2 for 2 AP, ending clear. Each operative gets one normal movement action per activation. Charge and Withdraw cannot be combined with another movement action. Counteraction movement stays at one hex. Walls block movement and direct fire. Enemies always block movement. Kite can pass through any ally, Lynx through S or M, Anvil through S, M or L, and Atlas through none. Each hex costs one step. Always finish on an empty hex. These rules also apply to Charge, Withdraw and Momentum. Units do not block shots.</p>
-<p>Adjacent enemies across ledges or ladders do not engage. Stairs and ramps allow engagement. Each engaging opponent adds its full pressure. At resistance you are pinned and must fight or withdraw. Below resistance you can move or fire. S/M/L/XL have 2/3/3/4 AP, 1/2/3/4 pressure and 1/1/2/3 resistance. Shoot and Fight each have separate limits of 1/1/2/2. Large can make at most two attacks per normal activation. XL can make at most three attacks in any order per activation, with at most two Shoots and two Fights. Counteractions have a fresh 1 AP allowance. Each hit costs 1 AP. Damage is fixed.</p>
-<p><b>Entrench · Atlas Skill · 1 AP</b> If you have not moved, charged or withdrawn, select Entrench and confirm on your hex. Gain 2 SP until your next normal activation. After cover, shields absorb hits and strikes before HP. Even at 0 SP you remain stationary. You can attack and counterattack. No stacking, counteraction activation or Point Control.</p>
-<p><b>Momentum · Anvil Skill · 0 AP</b> After each Shoot or Fight kill, immediately Move or Charge up to two hexes, or stay put. Includes counteraction kills. Normal terrain and engagement rules apply. No extra attacks. The free move does not use your normal movement.</p>
-<p><b>◉ Overwatch · M · 1 AP</b> Select Overwatch and confirm on M. You can also Shoot once. On the first shootable hex of each enemy movement action, fire or hold. A survivor continues its move. Hold keeps the shot for a later movement action. Unused Overwatch expires at the next normal activation. Each M gets one reactive shot per round. Firing Overwatch or shooting during a counteraction spends it. Arming and holding do not. Normal Shoot, Move and Fight are unchanged. A pending watch can fire next round before the next normal activation. Use Focused Fire before arming to reserve its bonus. Amber ! marks a threatened route. Enemy M fires automatically at its first opportunity.</p><p><b>◎ Focused Fire · Lynx Skill · 1 AP</b> Confirm on your own hex. Your next shot this activation treats Heavy cover as Light and ignores Light cover. You can move before shooting or store the bonus by arming Overwatch. Normal sight, range and Conceal rules apply. Once per normal activation.</p>
-<p><b>◇ Conceal · Kite only · 1 AP</b> While unengaged, select Conceal and confirm on your own hex. Shots from more than 3 hexes away cannot target you. Close shots, melee and strikes still work. Moving or attacking reveals you, even during a counteraction. Secure and Point Control are unchanged. Expires on your next normal activation.</p>
-<p><b>Group Activation</b> After a normal Kite activation, choose one ready friendly Kite that was within two hexes when the activation began or decline. That Kite spends its own activation immediately. No chaining or counteractions can start another pair. Enemy Kites follow the same rule.</p><p>Once a team has no ready operatives, it may counteract after an opposing activation while the opponent still has ready units. Each surviving operative gets at most one counteraction per round. A pass uses that opportunity. Move one step, shoot, fight, Conceal with a Kite or pass. <br><b>Domination</b> Red stripes warn of a 3-damage strike at round end, before scoring. Secure costs 1 AP per marker. S and M can each Secure once per normal activation. No other chassis can Secure. Stand on or adjacent to the marker, with no adjacent enemy and a higher team Point Control (PC) total. Claim or flip the marker for 1 VP immediately. You cannot Secure your own marker. Leaving or dying preserves ownership. Add the squad costs of living units on or beside each marker. The centre counts once. Atlas contributes zero but can still engage enemies. A positive tie contests the zone. A tie or opposing lead blocks the owner’s holding point without transferring ownership. At 0–0 the existing claim still scores. Each eligible claim earns 1 VP after strikes. Win by ending a round with at least 7 VP and more VP than the enemy. A tie at 7+ is a draw. Below 7 after round 6, you lose even if ahead. A wipe alone never wins. Claimed objectives can still score after elimination. If both teams are eliminated, resolve this round and end the battle. Below 7 VP, you lose. Movement preview shows the selected unit’s current risk until you hover or focus a destination. ! means possible lethal direct damage, ~ requires enemy movement, a dot indicates nonlethal exposure and + means no current threat. Strikes count once. Ranges assume each ready enemy focuses on you independently with all its AP. Enemies may compete for tiles or change the board. Next round is excluded. Use Export battle log during play or at debrief. Battle logs lists recent matches. Logs cannot resume a game.</p></details>
+<p>Before battle, select a friendly token or roster button. Choose a green starting hex to move or swap. Reset positions restores squad order. Retry keeps your formation.<br>Select a green unit, then an action and a highlighted hex. Conceal, Focused Fire, Entrench and Overwatch ask you to Confirm in the panel or click your highlighted hex. Switching is free until you spend AP. Select enemies to preview movement, charges, withdrawal, firing lanes and melee. Violet shows capability from their current position, including empty attack hexes. The unit panel shows incoming pressure against resistance. PC means Point Control. The score forecast assumes no further moves or strike casualties. Hover for damage previews. A white rim marks your selected unit. A dot marks a ready unit, + a counteraction. The heart shows remaining HP.</p>
+<p><b>Directional cover</b> Occupy a hex with cyan bars. Barricade size and chassis determine protection. Damage is reduced to a minimum of 1 per shot. Protection extends 60° either side of the marked direction, including the boundary. Flank or rear shots, melee and strikes bypass it. Bars do not block movement or sight. Shoot displays damage on targets. Movement previews account for enemies repositioning around cover.</p><p>Each hex has up to six neighbours. Rows 2, 4, 6 and 8 shift right. Range counts hex steps. Shots crossing a wall interior are blocked. A shot along a wall edge is clear unless both sides are walled. Both sides slide along a legal route to the outlined destination. Shoot draws a short beam to the target. Fight bumps the attacker toward the target. Both flash the hit hex. Your system’s reduced motion setting skips these animations. Move up to 3 hexes (4 for XL) without entering engagement. Charge up to 3, stopping on first contact. Fight separately. Withdraw up to 2 for 2 AP, ending clear. Each operative gets one normal movement action per activation. Charge and Withdraw cannot be combined with another movement action. Counteraction movement stays at one hex. Walls block movement and direct fire. Enemies always block movement. S can pass through any ally, M through S or M, L through S, M or L, and XL through none. Each hex costs one step. Always finish on an empty hex. These rules also apply to Charge, Withdraw and Momentum. Units do not block shots.</p>
+<p>Adjacent enemies across ledges or ladders do not engage. Stairs and ramps allow engagement. Each engaging opponent adds its full pressure. At resistance you are pinned and must fight or withdraw. Below resistance you can move or fire. S/M/L/XL have 2/3/3/4 AP, 1/2/3/4 pressure and 1/1/2/3 resistance. Shoot and Fight each have separate limits of 1/1/2/2. L can make at most two attacks per normal activation. XL can make at most three attacks in any order per activation, with at most two Shoots and two Fights. Counteractions have a fresh 1 AP allowance. Each hit costs 1 AP. Damage is fixed.</p>
+<p><b>Entrench · XL Skill · 1 AP</b> If you have not moved, charged or withdrawn, select Entrench, then Confirm in the panel or click your highlighted hex. Gain 2 SP until your next normal activation. After cover, shields absorb hits and strikes before HP. Even at 0 SP you remain stationary. You can attack and counterattack. No stacking, counteraction activation or Point Control.</p>
+<p><b>Momentum · L Skill · 0 AP</b> After each Shoot or Fight kill, immediately Move or Charge up to two hexes, or stay put. Includes counteraction kills. Normal terrain and engagement rules apply. No extra attacks. The free move does not use your normal movement.</p>
+<p><b>◉ Overwatch · M · 1 AP</b> Select Overwatch, then Confirm in the panel or click the highlighted M hex. You can also Shoot once. On the first shootable hex of each enemy movement action, fire or hold. A survivor continues its move. Hold keeps the shot for a later movement action. Unused Overwatch expires at the next normal activation. Each M gets one reactive shot per round. Firing Overwatch or shooting during a counteraction spends it. Arming and holding do not. Normal Shoot, Move and Fight are unchanged. A pending watch can fire next round before the next normal activation. Use Focused Fire before arming to reserve its bonus. Amber ! marks a threatened route. Enemy M fires automatically at its first opportunity.</p><p><b>◎ Focused Fire · M Skill · 1 AP</b> Select Focused Fire, then Confirm in the panel or click your highlighted hex. Your next shot this activation treats Heavy cover as Light and ignores Light cover. You can move before shooting or store the bonus by arming Overwatch. Normal sight, range and Conceal rules apply. Once per normal activation.</p>
+<p><b>◇ Conceal · S only · 1 AP</b> While unengaged, select Conceal, then Confirm in the panel or click your highlighted hex. Shots from more than 3 hexes away cannot target you. Close shots, melee and strikes still work. Moving or attacking reveals you, even during a counteraction. Secure and Point Control are unchanged. Expires on your next normal activation.</p>
+<p><b>Group Activation</b> After a normal S activation, choose one ready friendly S that was within two hexes when the activation began or decline. That S spends its own activation immediately. No chaining or counteractions can start another pair. Enemy S follow the same rule.</p><p>Once a team has no ready operatives, it may counteract after an opposing activation while the opponent still has ready units. Each surviving operative gets at most one counteraction per round. A pass uses that opportunity. Move one step, shoot, fight, Conceal with an S or pass. <br><b>Domination</b> Red stripes warn of a 3-damage strike at round end, before scoring. Secure costs 1 AP per marker. S and M can each Secure once per normal activation. No other chassis can Secure. Stand on or adjacent to the marker, with no adjacent enemy and a higher team Point Control (PC) total. Claim or flip the marker for 1 VP immediately. You cannot Secure your own marker. Leaving or dying preserves ownership. Add the squad costs of living units on or beside each marker. The centre counts once. XL contributes zero but can still engage enemies. A positive tie contests the zone. A tie or opposing lead blocks the owner’s holding point without transferring ownership. At 0–0 the existing claim still scores. Each eligible claim earns 1 VP after strikes. Win by ending a round with at least 7 VP and more VP than the enemy. A tie at 7+ is a draw. Below 7 after round 6, you lose even if ahead. A wipe alone never wins. Claimed objectives can still score after elimination. If both teams are eliminated, resolve this round and end the battle. Below 7 VP, you lose. Movement preview shows the selected unit’s current risk until you hover or focus a destination. ! means possible lethal direct damage, ~ requires enemy movement, a dot indicates nonlethal exposure and + means no current threat. Strikes count once. Ranges assume each ready enemy focuses on you independently with all its AP. Enemies may compete for tiles or change the board. Next round is excluded. Use Export battle log during play or at debrief. Battle logs lists recent matches. Logs cannot resume a game.</p></details>
 <script>
 const coords=["B1","C1","D1","E1","F1","G1","H1","I1","J1","K1","L1","M1","N1","O1","A2","B2","C2","D2","E2","F2","G2","H2","I2","J2","K2","L2","M2","N2","O2","B3","C3","D3","E3","F3","G3","H3","I3","J3","K3","L3","M3","N3","O3","A4","B4","C4","D4","E4","F4","G4","H4","I4","J4","K4","L4","M4","N4","O4","B5","C5","D5","E5","F5","G5","H5","I5","J5","K5","L5","M5","N5","O5","A6","B6","C6","D6","E6","F6","G6","H6","I6","J6","K6","L6","M6","N6","O6","B7","C7","D7","E7","F7","G7","H7","I7","J7","K7","L7","M7","N7","O7","A8","B8","C8","D8","E8","F8","G8","H8","I8","J8","K8","L8","M8","N8","O8","B9","C9","D9","E9","F9","G9","H9","I9","J9","K9","L9","M9","N9","O9","A10","B10","C10","D10","E10","F10","G10","H10","I10","J10","K10","L10","M10","N10","O10","B11","C11","D11","E11","F11","G11","H11","I11","J11","K11","L11","M11","N11","O11"],cell=name=>coords.indexOf(name),list=str=>str.split(' ').map(cell)
 const row=p=>Number(coords[p].slice(1))-1,col=p=>coords[p].charCodeAt(0)-65,axial=p=>col(p)-Math.floor(row(p)/2)
 const strikes=[-1,...list('H6 G2 I10 I6 G6')]
 const app=document.getElementById('app'),names=['Kite','Lynx','Anvil','Atlas','Vex','Ash','Rook','Brass','Nova','Echo','Pike','Sol'],types=['S','M','L','XL'],cost=[3,6,8,12],hp=[5,7,10,14],range=[3,5,4,4],shot=[2,3,3,3],hit=[3,3,4,4],cap=[1,1,2,2],attackLimit=[2,2,2,3],ap=[2,3,3,4],res=[1,1,2,3],walls=[],tiles=coords.map((_,i)=>i),goals=list('G2 H6 I10')
+const unitCode=w=>types[w.t]+w.n.slice(-1)
+const displayName=unitCode
 const controlPower=t=>t===3?0:cost[t]
 let owners=[];let picks=[0,1,2],units=[],round,score,enemyVP,current,view,mode,locked,counter,busy,end,log,hazard,timer
 const btn=(s,f,c='',d=false)=>'<button class="'+c+'" onclick="'+f+'" '+(d?'disabled':'')+'>'+s+'</button>',sum=()=>picks.reduce((v,t)=>v+cost[t],0)
@@ -242,38 +263,38 @@ function downloadLog(r){
  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
 }
 const explanations={
- Entrench:'Atlas · 1 AP before any movement. Gain 2 shield points (SP). Cover applies first. SP absorb shots, melee and strikes before HP. No movement until your next normal activation, even at 0 SP. Attacks remain available.',
+ Entrench:'XL · 1 AP before any movement. Gain 2 shield points (SP). Cover applies first. SP absorb shots, melee and strikes before HP. No movement until your next normal activation, even at 0 SP. Attacks remain available.',
  Absorbed:'Damage absorbed by shields after cover, including strikes. Excluded from HP damage.',
  Momentum:'After every Shoot or Fight kill, including a counteraction, take a free Move or Charge up to two legal hexes. Does not spend AP or your normal movement. No extra attacks. Skip to stay put.',
- Focus:'Lynx Skill · 1 AP once per normal activation. Your next shot bypasses one barricade tier. Move keeps it. Arm Overwatch to store it, otherwise it expires at activation end. No bonus against exposed targets. Normal range, sight and Conceal apply.',
- Conceal:'Kite only · 1 AP while unengaged. Blocks shots from 4+ hexes until your next normal activation. Moving or attacking reveals you, including during counteractions. Secure keeps you hidden. Melee and strikes still hit.',
+ Focus:'M Skill · 1 AP once per normal activation. Your next shot bypasses one barricade tier. Move keeps it. Arm Overwatch to store it, otherwise it expires at activation end. No bonus against exposed targets. Normal range, sight and Conceal apply.',
+ Conceal:'S only · 1 AP while unengaged. Blocks shots from 4+ hexes until your next normal activation. Moving or attacking reveals you, including during counteractions. Secure keeps you hidden. Melee and strikes still hit.',
  Reaction:'Each M has its own shot for Overwatch or counteraction Shoot. Refreshes each round. Arming, holding and normal Shoot do not spend it.',
  Watch:'M · 1 AP. Arm once per normal activation alongside Shoot. Fire or hold on the first eligible hex of each enemy move. Expires when M next activates normally. Focused Fire can be reserved for this shot.',
- Group:'After this Kite finishes, one ready friendly Kite that was within 2 hexes at the start of this activation can spend its normal activation immediately. Optional. No chaining. Counteractions cannot trigger it.',
+ Group:'After this S finishes, one ready friendly S that was within 2 hexes at the start of this activation can spend its normal activation immediately. Optional. No chaining. Counteractions cannot trigger it.',
  CombatUnengaged:'No adjacent enemy. Move or shoot normally.',
  CombatPressured:'Enemy pressure is below resistance. You can still move and shoot.',
  CombatRestrained:'Fight an adjacent enemy or spend 2 AP to Withdraw if the route is clear.',
  HP:'Health points. At 0 HP the operative is eliminated. A fraction shows current and maximum health.',
  AP:'Action points available to spend. A normal activation starts with the listed AP. A counteraction gives 1 AP.',
  Cost:'Squad points spent to deploy this operative. Adjust the squad limit in the fireteam builder. Squad size depends on what you can afford.',
- Travel:'Standard Move distance. Kite passes through any ally, Lynx through S or M, Anvil through S, M or L, Atlas through none. Charge up to 3, Withdraw up to 2. End on an empty hex.',
+ Travel:'Standard Move distance. S passes through any ally, M through S or M, L through S, M or L, XL through none. Charge up to 3, Withdraw up to 2. End on an empty hex.',
  Range:'Maximum shooting distance in hexes. Walls can block the line of fire.',
  Shot:'Damage from one shot before directional cover. A hit always deals at least 1 damage.',
  Fight:'Damage from one melee attack against an adjacent enemy. Cover does not reduce it.',
  PC:'Point Control. Add the PC of teammates on or beside the marker. A positive tie blocks scoring. Only unengaged S and M operatives with a team lead can Secure.',
  Position:'Current hex. The letter is the column and the number is the row.',
- Unengaged:'No enemy is adjacent. You can move and shoot normally. Kite and Lynx can Secure if their side leads in Point Control.',
+ Unengaged:'No enemy is adjacent. You can move and shoot normally. S and M can Secure if their side leads in Point Control.',
  Pressured:'An enemy is adjacent but pressure is below resistance. You can still move or shoot. You cannot Secure.',
  Restrained:'Enemy pressure has reached your resistance. Fight an adjacent enemy or spend 2 AP to Withdraw if a route is open.',
  Pressure:'Incoming pressure / resistance. Adjacent enemies add their pressure together. Reaching the second number restrains this operative.',
  Applies:'Pressure this operative applies to each adjacent enemy. It combines with pressure from nearby allies.',
  Light:'Light cover. One cyan bar reduces shots from that side by 1 damage, down to 1. Melee and strikes bypass cover.',
  Heavy:'Heavy cover. Two cyan bars reduce shots from that side by 2 damage, down to 1. Melee and strikes bypass cover.',
- VP:'Victory points. Secure gives 1 immediately. A scoring claim gives 1 at round end. Win by ending a round with at least 7 VP and more VP than the enemy. A tie at 7+ is a draw. Below 7 after round 6, you lose even if ahead. A wipe alone never wins.',
+ VP:['Victory points.','Secure gives 1 immediately.','A scoring claim gives 1 at round end.','Win by ending a round with at least 7 VP and more VP than the enemy.','A tie at 7+ is a draw.','Below 7 after round 6, you lose even if ahead.','A wipe alone never wins.'],
  Claim:'Secure establishes ownership until the other side secures it. A claim scores while empty or when its owner leads in PC. Enemy control can deny the point without changing ownership.',
  Forecast:'Projected score if positions stay unchanged. Strike casualties can change who scores.',
  Strike:'The striped strike hex takes 3 damage before round-end scoring. Move off it to avoid the hit.',
- Attacks:'Atlas can attack three times per activation, with at most two shots and two melee attacks. These numbers count attacks already used.',
+ Attacks:'XL can attack three times per activation, with at most two shots and two melee attacks. These numbers count attacks already used.',
  Round:'Each side activates its operatives. Strikes resolve before holding points are awarded. Domination lasts up to 6 rounds.',
  Dealt:'Total damage inflicted on enemies, excluding excess damage beyond their remaining HP.',
  Taken:'Health lost to attacks and strikes.',
@@ -319,13 +340,15 @@ function installHints(){
  document.body.append(tip)
  for(const [key,value] of Object.entries(explanations)){
   const desc=document.createElement('span')
-  desc.hidden=true;desc.id='desc'+key;desc.textContent=value;document.body.append(desc)
+  desc.hidden=true;desc.id='desc'+key;desc.textContent=Array.isArray(value)?value.join(' '):value;document.body.append(desc)
  }
  let active
  const hide=()=>{tip.hidden=true;active=null}
  function show(el){
   active=el
-  tip.textContent=explanations[el.dataset.stat]
+  const help=explanations[el.dataset.stat]
+  if(Array.isArray(help))tip.innerHTML='<ul>'+help.map(item=>'<li>'+item+'</li>').join('')+'</ul>'
+  else tip.textContent=help
   tip.hidden=false
   const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight
   tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+(r.width-w)/2))+'px'
@@ -367,8 +390,7 @@ const roleText=['Sneaky operative able to swarm and capture objectives.','All ro
 const skillLine=t=>t===0?stat('SecureSkill','Secure')+' · '+stat('CardConceal','Conceal')+' · '+stat('CardGroup','Group Activation'):t===1?stat('SecureSkill','Secure')+' · '+stat('CardWatch','Overwatch')+' · '+stat('CardFocus','Focused Fire'):t===2?stat('CardMomentum','Momentum'):stat('CardEntrench','Entrench')
 const economyKey=t=>['EconomyS','EconomyM','EconomyL','EconomyXL'][t]
 const economyLabel=t=>t===0?'Group Activation':t===1?'Overwatch with Shoot':t===2?'Attack twice':'Attack three times'
-const sizeName=['Small','Medium','Large','Extra Large']
-function setup(){cancelTravel();clearTimeout(timer);if(report&&report.outcome==='In progress')record('Abandoned');report=null;busy=false;app.innerHTML=missionPicker()+'<h1>Build your fireteam</h1>'+budgetEditor()+'<p>Hover or tap dotted stats for help. Deploy at least one operative.</p><main class=builder><section>'+types.map((s,t)=>'<div class="panel card"><div class=row><b>'+s+'</b><strong>'+stat('Cost',''+cost[t]+' pts')+'</strong>'+btn('−','remove('+t+')','',!picks.includes(t))+picks.filter(x=>x===t).length+btn('+','addPick('+t+')','',sum()+cost[t]>squadLimit)+'</div><span class=role>'+roleText[t]+'</span><small>'+stat('CardHP','HP '+hp[t])+' · '+stat('CardAP','AP '+ap[t])+' · '+stat('CardMove','Move '+stride(t))+' · '+stat('CardRange','Range '+range[t])+' · '+stat('CardShot','Shot '+shot[t])+' · '+stat('CardMelee','Melee '+hit[t])+'<br>Skills: '+skillLine(t)+'<br>Action economy: '+stat(economyKey(t),economyLabel(t))+'</small></div>').join('')+'<div class=brief><p>Opposition · 23 points · 3 Small, 1 Medium and 1 Large. Both teams can pair Small operatives and counteract.</p></div></section><aside class="panel stage" id="stage">'+deploymentPanel()+'</aside></main>'+rulesSheet()}
+function setup(){cancelTravel();clearTimeout(timer);if(report&&report.outcome==='In progress')record('Abandoned');report=null;busy=false;app.innerHTML=missionPicker()+'<h1>Build your fireteam</h1>'+budgetEditor()+'<p>Hover or tap dotted stats for help. Deploy at least one operative.</p><main class=builder><section>'+types.map((s,t)=>'<div class="panel card"><div class=row><b>'+s+'</b><strong>'+stat('Cost',''+cost[t]+' pts')+'</strong>'+btn('−','remove('+t+')','',!picks.includes(t))+picks.filter(x=>x===t).length+btn('+','addPick('+t+')','',sum()+cost[t]>squadLimit)+'</div><span class=role>'+roleText[t]+'</span><small>'+stat('CardHP','HP '+hp[t])+' · '+stat('CardAP','AP '+ap[t])+' · '+stat('CardMove','Move '+stride(t))+' · '+stat('CardRange','Range '+range[t])+' · '+stat('CardShot','Shot '+shot[t])+' · '+stat('CardMelee','Melee '+hit[t])+'<br>Skills: '+skillLine(t)+'<br>Action economy: '+stat(economyKey(t),economyLabel(t))+'</small></div>').join('')+'<div class=brief><p>Opposition · 23 points · 3 S, 1 M and 1 L. Both teams can pair S operatives and counteract.</p></div></section><aside class="panel stage" id="stage">'+deploymentPanel()+'</aside></main>'+rulesSheet()}
 const deploymentEdge=list('B6 B4 C9 C5 C7 B8 A4 B5 A6 B7 A8 B9 A10 B10 B11 C11'),resetSlots=()=>deploymentEdge.map((_,i)=>i)
 let placing=-1,slots=resetSlots()
 function addPick(t){
@@ -418,12 +440,15 @@ function rulesSheet(){
  '<section><h3>Scoring</h3><ul><li>Secure +1 VP immediately.</li><li>Hold +1 at round end if you lead PC or both have 0.</li><li>Win by ending a round with at least 7 VP and a lead.</li><li>A 7+ tie draws. Below 7 after round 6 loses.</li><li>A wipe alone never wins. Need an S or M to Secure.</li></ul></section>'+
  '</div></div>'
 }
+function mapKey(setup){
+ return '<div class=mapkey aria-label="Map key">'+(setup?'<span><i class=slot>+</i>Deployment zone</span>':'')+'<span><i class=ally></i>Allies</span><span><i class=foe></i>Enemies</span><span><i class=obj>A</i>Objectives</span><span><i class=wall></i>'+stat('Wall','Wall')+'</span><span><i class=high>∧</i>'+stat('Elevation','Elevation')+'</span><span><i class=trench>∨</i>'+stat('Trench','Trench')+'</span><span><i class=ramp>▰</i>'+stat('Ramp','Ramp')+'</span><span><i class=cover><svg viewBox="0 0 100 115" aria-hidden="true"><path d="M78 36 V80 M66 40 V76 M54 44 V72" fill="none" stroke="#62dfff" stroke-width="9" stroke-linecap="round"/></svg></i>'+stat('CoverBars','Cover')+'</span></div>'
+}
 function deploymentPanel(){
- const roster=picks.map((t,i)=>'<button id="pick'+i+'" class="'+(placing===i?'active':'')+'" aria-pressed="'+(placing===i)+'" onclick="deploymentAction(&quot;select&quot;,'+i+',this.id)">'+sizeName[t]+' '+(i+1)+' · '+tileName(spawns[slots[i]])+'</button>').join('')
- const help=placing<0?'Select an operative, then a green hex to move or swap.':sizeName[picks[placing]]+' '+(placing+1)+' selected. Choose a green hex or select it again to cancel.'
+ const roster=picks.map((t,i)=>'<button id="pick'+i+'" class="'+(placing===i?'active':'')+'" aria-pressed="'+(placing===i)+'" onclick="deploymentAction(&quot;select&quot;,'+i+',this.id)">'+types[t]+(i+1)+' · '+tileName(spawns[slots[i]])+'</button>').join('')
+ const help=placing<0?'Select an operative, then a green hex to move or swap.':types[picks[placing]]+(placing+1)+' selected. Choose a green hex or select it again to cancel.'
  return '<div class=row><b>DEPLOYMENT · '+stat('Cost',sum()+' / '+squadLimit+' PTS')+'</b><strong>'+(labName())+'</strong>'+btn('Reset positions','deploymentAction(&quot;reset&quot;)','reset')+'</div>'+
  '<div class=slots>'+(roster||'Add an operative to deploy.')+'</div><div class=tip aria-live=polite>'+help+'</div>'+deploymentMap()+
- '<div class=mapkey aria-label="Map key"><span><i class=slot>+</i>Deployment zone</span><span><i class=ally></i>Allies</span><span><i class=foe></i>Enemies</span><span><i class=obj>A</i>Objectives</span><span><i class=wall></i>'+stat('Wall','Wall')+'</span><span><i class=high>∧</i>'+stat('Elevation','Elevation')+'</span><span><i class=trench>∨</i>'+stat('Trench','Trench')+'</span><span><i class=ramp>▰</i>'+stat('Ramp','Ramp')+'</span><span><i class=cover><svg viewBox="0 0 100 115" aria-hidden="true"><path d="M78 36 V80 M66 40 V76 M54 44 V72" fill="none" stroke="#62dfff" stroke-width="9" stroke-linecap="round"/></svg></i>'+stat('CoverBars','Cover')+'</span></div>'+
+ mapKey(true)+
  (picks.length&&!picks.some(t=>t<2)?'<p class=gold>No S or M selected. This squad cannot earn VP or win Domination.</p>':'')+
  btn('Deploy squad →','start()','hot confirm',!picks.length||sum()>squadLimit)
 }
@@ -467,7 +492,7 @@ function deploymentMap(){
   if(n>=0&&n<deploymentEdge.length){
    const i=slots.indexOf(n),t=picks[i],full=i<picks.length,selected=full&&placing===i
    const action=selected?'Cancel selection':placing<0?(full?'Select':'Deployment zone'):full?'Swap with':'Move here'
-   const hint=loc+' · '+action+(full?' '+sizeName[t]+' '+(i+1):'')
+   const hint=loc+' · '+action+(full?' '+types[t]+(i+1):'')
    return '<button id="drop'+n+'" class="tile drop '+(full?'ally ':'')+(selected?'chosen':'')+'"'+style+' aria-label="'+hint+'" title="'+hint+'" onclick="deploymentAction(&quot;tile&quot;,'+n+',this.id)">'+(full?types[t]+(i+1):'+')+'</button>'
   }
   const zone=label(p)
@@ -622,7 +647,7 @@ const protectedFrom=(w,p)=>!!w&&(w.hidden||trench(w.t,w.p))&&dist(p,w.p)>3
 function reveal(u,reason){
  if(!u.hidden)return
  u.hidden=false
- log.unshift(u.n+' revealed · '+reason)
+ log.unshift(displayName(u)+' revealed · '+reason)
  record('Reveal',{actor:u.n,reason,counter:reacting(u)})
 }
 const secureLimit=u=>[1,1,0,0][u.t]
@@ -642,6 +667,15 @@ function takeHit(w,amount){
 }
 function hitLabel(h){return (h.absorbed?h.absorbed+' SP · ':'')+h.damage+' HP'}
 const reactionReady=u=>u.t!==1||u.reactionRound!==round
+const selfConfirm=a=>a==='Conceal'||a==='Focused Fire'||a==='Entrench'||a==='Overwatch'
+function confirmAdvice(u){
+ const who=displayName(u)+' on '+tileName(u.p)
+ if(mode==='Overwatch')return reactionReady(u)?'Confirm Overwatch for '+who+', or click that hex. Reserve one shot for enemy movement.':'Confirm to arm '+who+' for next round only, until your M activates.'
+ if(mode==='Entrench')return 'Confirm Entrench for '+who+', or click that hex. No movement until your next normal activation.'
+ if(mode==='Focused Fire')return 'Confirm Focused Fire for '+who+', or click that hex. Spend 1 AP. Shoot or arm Overwatch afterwards.'
+ if(mode==='Conceal')return 'Confirm Conceal for '+who+', or click that hex. Costs 1 AP.'
+ return mode?('Select a highlighted '+(mode==='Secure'?'gold marker for +1 VP.':'hex to '+mode.toLowerCase()+'.')):whySecure(u)
+}
 function reactionText(u){return reactionReady(u)?'Reactive shot · 1/1':'Reactive shot · 0/1 · resets next round'}
 function legal(u,a){if(!u||u.h<=0||!u.ap)return []
 const renewing=u.expiring&&!u.e&&!counter&&!locked&&u===current&&!busy
@@ -661,7 +695,7 @@ function init(u){
  u.groupNames=u.t===0&&!paired&&!reacting(u)?alive(u.e).filter(w=>w!==u&&w.t===0&&!w.used&&dist(w.p,u.p)<=2).map(w=>w.n):[]
  Object.assign(u,{expiring:!!u.rooted&&!counter&&!u.e,ap:reacting(u)?1:ap[u.t],Shoot:0,Fight:0,focus:false,focusUsed:false,armedThisTurn:false,aimAt:null,claimed:[],moved:false,moves:0})}
 function turn(){busy=false;locked=false;mode='';counter=!alive(false).some(u=>!u.used);let foes=alive(true).some(u=>!u.used)
-if(counter&&!foes){let w=at(hazard);if(w){const result=takeHit(w,3);record('Strike',{target:w.n,...result});log.unshift('Strike hits '+w.n+' · '+hitLabel(result))}end=resolveRelay();if(end){record(end);render();return}next();return}
+if(counter&&!foes){let w=at(hazard);if(w){const result=takeHit(w,3);record('Strike',{target:w.n,...result});log.unshift('Strike hits '+displayName(w)+' · '+hitLabel(result))}end=resolveRelay();if(end){record(end);render();return}next();return}
 current=view=alive(false).find(ready);if(!current){enemy();return}init(current);render()}
 function expireWatch(u){
  if(!u.watch)return
@@ -673,7 +707,7 @@ function act(u,a,p){
  if(a==='Overwatch'){
  if(!legal(u,a).includes(p))return
  u.watch=true;u.armedThisTurn=true;u.watchFocus=!!u.focus;u.focus=false;u.ap--
- log.unshift(u.n+(reactionReady(u)?' · Overwatch ready':' · Overwatch armed for next round'))
+ log.unshift(displayName(u)+(reactionReady(u)?' · Overwatch ready':' · Overwatch armed for next round'))
  record('Overwatch',{actor:u.n,focused:u.watchFocus,from:tileName(p),apSpent:1,apLeft:u.ap})
  return
  }
@@ -681,7 +715,7 @@ function act(u,a,p){
  if(a==='Entrench'){
   if(!legal(u,a).includes(p))return
   u.ap--;u.rooted=true;u.sp=2
-  log.unshift(u.n+' entrenched · 2 SP')
+  log.unshift(displayName(u)+' entrenched · 2 SP')
   record(a,{actor:u.n,counter:false,from:tileName(p),to:tileName(p),shieldGranted:2,apSpent:1,apLeft:u.ap})
   return
  }
@@ -689,7 +723,7 @@ function act(u,a,p){
  if(a==='Focused Fire'){
   if(!legal(u,a).includes(p))return
   u.ap--;u.focus=true;u.focusUsed=true
-  log.unshift(u.n+' · Focused Fire ready')
+  log.unshift(displayName(u)+' · Focused Fire ready')
   record(a,{actor:u.n,counter:false,from:tileName(p),to:tileName(p),apSpent:1,apLeft:u.ap})
   return
  }
@@ -697,7 +731,7 @@ function act(u,a,p){
  if(!u.e&&!counter&&!locked)reveal(u,'Activation')
  if(a==='Conceal'){
   u.ap--;u.hidden=true
-  log.unshift(u.n+' concealed · shots blocked at 4+ hexes')
+  log.unshift(displayName(u)+' concealed · shots blocked at 4+ hexes')
   record(a,{actor:u.n,counter:reacting(u),from:tileName(u.p),to:tileName(u.p),apSpent:1,apLeft:u.ap})
   return
  }
@@ -707,13 +741,13 @@ function act(u,a,p){
   const i=goals.indexOf(p)
   owners[i]=u.e?'Enemy':'Allies';u.ap--;u.claimed.push(p)
   if(u.e)enemyVP++;else score++
-  log.unshift(u.n+' secured '+points[i]+' (+1 VP)')
+  log.unshift(displayName(u)+' secured '+points[i]+' (+1 VP)')
   record(a,{actor:u.n,counter:false,from:tileName(u.p),to:tileName(p),objective:points[i],secureNumber:u.claimed.length,vpGained:1,apSpent:1,apLeft:u.ap})
   return
  }
  if(a==='Shoot'&&reacting(u)&&u.t===1)u.reactionRound=round
  const focused=a==='Shoot'&&!!u.focus
- let result,w=at(p),before=w?.h,from=tileName(u.p),saved=a==='Shoot'?power(u.t,u.p,p)-ranged(u.t,u.p,p,!!u.focus):0;if(w){let d=a==='Shoot'?power(u.t,u.p,p)-saved:hit[u.t];result=takeHit(w,d);u[a]++;if(focused)u.focus=false;log.unshift(u.n+(focused?' ◎':'')+' → '+w.n+' −'+(result.absorbed?hitLabel(result):d)+(saved?' · cover −'+saved:'')+(w.h<=0?' · down':''))}else{u.p=p;u.moved=true;if(a==='Move')u.moves=(u.moves||0)+1;log.unshift(u.n+' · '+a)}u.ap-=a==='Withdraw'?2:1
+ let result,w=at(p),before=w?.h,from=tileName(u.p),saved=a==='Shoot'?power(u.t,u.p,p)-ranged(u.t,u.p,p,!!u.focus):0;if(w){let d=a==='Shoot'?power(u.t,u.p,p)-saved:hit[u.t];result=takeHit(w,d);u[a]++;if(focused)u.focus=false;log.unshift(displayName(u)+(focused?' ◎':'')+' → '+displayName(w)+' −'+(result.absorbed?hitLabel(result):d)+(saved?' · cover −'+saved:'')+(w.h<=0?' · down':''))}else{u.p=p;u.moved=true;if(a==='Move')u.moves=(u.moves||0)+1;log.unshift(displayName(u)+' · '+a)}u.ap-=a==='Withdraw'?2:1
  record(a,{actor:u.n,...(u.e?{ai:u.decision}:{}),counter:reacting(u),from,to:tileName(p),apSpent:a==='Withdraw'?2:1,apLeft:u.ap,...(w?{target:w.n,focused,coverIgnored:a==="Shoot"?Math.min(protection(u.p,p,w.t),penetration(u.t,u.p,p,focused)):0,heightDifference:heights[u.p]-heights[p],coverReduction:saved,hpSaved:Math.min(saved,Math.max(0,durability(w))),...result,kill:w.h<=0}:{})})
  return u.t===2&&(a==='Shoot'||a==='Fight')&&before>0&&w.h<=0
 }
@@ -897,11 +931,11 @@ function partners(u){
 }
 function logPair(u,w){
  record('Group Activation',{actor:u.n,partner:w.n,activationStart:tileName(u.groupOrigin),from:tileName(u.p),to:tileName(w.p),apSpent:0})
- log.unshift(u.n+' → '+w.n+' · Group Activation')
+ log.unshift(displayName(u)+' → '+displayName(w)+' · Group Activation')
 }
 function groupPanel(){
- return '<b class=cyan>GROUP ACTIVATION</b><h2>'+groupLead.n+' finished</h2><p>Range was checked at the start of the activation. Choose a highlighted Kite to act now with its own 2 AP. This ends the pair.</p><div class=actions>'+
- partners(groupLead).map(w=>btn(w.n+'<span>'+tileName(w.p)+' · '+dist(w.p,groupLead.groupOrigin)+' hex at start</span>','linkKite('+w.p+')','hot')).join('')+
+ return '<b class=cyan>GROUP ACTIVATION</b><h2>'+displayName(groupLead)+' finished</h2><p>Range was checked at the start of the activation. Choose a highlighted S to act now with its own 2 AP. This ends the pair.</p><div class=actions>'+
+ partners(groupLead).map(w=>btn(displayName(w)+'<span>'+tileName(w.p)+' · '+dist(w.p,groupLead.groupOrigin)+' hex at start</span>','linkKite('+w.p+')','hot')).join('')+
  '</div>'+btn('Decline · pass to enemy','linkKite()','finish')
 }
 function linkKite(p){
@@ -956,7 +990,7 @@ function takeMomentum(u,plan,done){
  function resolve(){
   if(plan)u.p=p
   momentum=null;mode=''
-  log.unshift(u.n+' · Momentum · '+(plan?a+' to '+tileName(p):'Stayed put'))
+  log.unshift(displayName(u)+' · Momentum · '+(plan?a+' to '+tileName(p):'Stayed put'))
   record('Momentum',{actor:u.n,counter:reacting(u),from,to:tileName(u.p),action:a||'Stay',apSpent:0,apLeft:u.ap})
   done()
  }
@@ -990,6 +1024,28 @@ function cancelTravel(){interrupt=null;momentum=groupLead=redCounter=null;paired
  travel=null
  if(old?.animation)old.animation.cancel()
 }
+const canAnimate=()=>!!(app.querySelector&&typeof Element!=='undefined'&&Element.prototype.animate&&!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
+function attackDamage(u,a,p){
+ return a==='Shoot'?ranged(u.t,u.p,p,!!u.focus):hit[u.t]
+}
+function flashHit(p,damage,done){
+ if(!canAnimate()){done?.();return}
+ const grid=app.querySelector('#grid'),tile=grid?.children[p]
+ if(!tile){done?.();return}
+ tile.classList.add('hitflash')
+ const pip=document.createElement('div')
+ pip.className='hitpip'
+ pip.textContent='−'+damage
+ const {left,top}=hexPosition(p)
+ pip.style.left=left;pip.style.top=top
+ grid.append(pip)
+ const fade=pip.animate([{opacity:0,transform:'translate(-50%,-40%)'},{opacity:1,transform:'translate(-50%,-90%)'},{opacity:0,transform:'translate(-50%,-120%)'}],{duration:280,easing:'ease-out',fill:'forwards'})
+ const flash=tile.animate([{filter:'brightness(1)'},{filter:'brightness(1.85)'},{filter:'brightness(1)'}],{duration:240,easing:'ease-out'})
+ const finish=()=>{tile.classList.remove('hitflash');pip.remove();done?.()}
+ flash.onfinish=finish
+ flash.oncancel=finish
+ return {cancel(){fade.cancel();flash.cancel()}}
+}
 function movementRoute(u,a,p,free=false){
  const parents=new Map()
  if(!paths(u,a,parents,free?2:undefined,free).includes(p))return []
@@ -1021,9 +1077,61 @@ function answerWatch(fire){
 }
 function watchPanel(){
  const {w,u,q,d}=interrupt
- return '<div role="alert"><b class=gold>◉ OVERWATCH · '+tileName(w.p)+'</b><h2>'+types[u.t]+' crossing '+tileName(q)+'</h2><p>'+u.n+' · '+u.h+' HP · '+(u.sp||0)+' SP</p><strong>'+d+' damage'+(d>=durability(u)?' · Lethal':' · Movement continues')+'</strong><p>'+(w.watchFocus?'Focused Fire · ':'')+'Destination '+tileName(interrupt.dest)+'</p><div class=actions>'+btn('Fire now','answerWatch(true)','hot')+btn('Hold fire','answerWatch(false)')+'</div><p>Hold for a later movement action. No more prompts for this M on this move.</p></div>'
+ return '<div role="alert"><b class=gold>◉ OVERWATCH · '+tileName(w.p)+'</b><h2>'+displayName(u)+' crossing '+tileName(q)+'</h2><p>'+displayName(u)+' · '+u.h+' HP · '+(u.sp||0)+' SP</p><strong>'+d+' damage'+(d>=durability(u)?' · Lethal':' · Movement continues')+'</strong><p>'+(w.watchFocus?'Focused Fire · ':'')+'Destination '+tileName(interrupt.dest)+'</p><div class=actions>'+btn('Fire now','answerWatch(true)','hot')+btn('Hold fire','answerWatch(false)')+'</div><p>Hold for a later movement action. No more prompts for this M on this move.</p></div>'
+}
+function animateAttack(u,a,p,complete){
+ if(!canAnimate()){complete(false);return}
+ const target=at(p)
+ if(!target){complete(false);return}
+ const job=travel={u,attack:true}
+ mode='';view=u;render()
+ const grid=app.querySelector('#grid')
+ if(!grid){travel=null;complete(false);return}
+ grid.classList.add('inTransit')
+ const main=app.querySelector('main')
+ if(main)main.inert=true
+ const from=grid.children[u.p],to=grid.children[p]
+ const tint=u.e?'#ff998a':'#8ff9d3'
+ const damage=attackDamage(u,a,p)
+ const note=app.querySelector('.key')
+ if(note){note.textContent=displayName(u)+' · '+a+' · '+tileName(u.p)+' → '+tileName(p);note.style.color=tint}
+ const anims=[]
+ function land(){
+  if(travel!==job)return
+  travel=null
+  complete(true)
+ }
+ try{
+  if(a==='Shoot'){
+   const start=hexPosition(u.p),end=hexPosition(p)
+   const x1=parseFloat(start.left),y1=parseFloat(start.top),x2=parseFloat(end.left),y2=parseFloat(end.top)
+   const beam=document.createElement('div')
+   beam.className='shotbeam'
+   beam.style.setProperty('--beam',tint)
+   beam.style.left=start.left;beam.style.top=start.top
+   beam.style.width=Math.hypot((x2-x1)*grid.clientWidth/100,(y2-y1)*grid.clientHeight/100)+'px'
+   beam.style.transform='translateY(-50%) rotate('+Math.atan2((y2-y1)*grid.clientHeight,(x2-x1)*grid.clientWidth)+'rad)'
+   grid.append(beam)
+   anims.push(beam.animate([{opacity:.35},{opacity:1,offset:.3},{opacity:0}],{duration:280,easing:'ease-out',fill:'forwards'}))
+   job.clear=()=>beam.remove()
+  }else if(from&&to){
+   from.classList.add('fightbump')
+   const aBox=from.getBoundingClientRect(),bBox=to.getBoundingClientRect()
+   const dx=(bBox.left-aBox.left)*.28,dy=(bBox.top-aBox.top)*.28
+   anims.push(from.animate([
+    {transform:'translate(-50%,-50%)'},
+    {transform:'translate(calc(-50% + '+dx+'px), calc(-50% + '+dy+'px))'},
+    {transform:'translate(-50%,-50%)'}
+   ],{duration:240,easing:'ease-out'}))
+  }
+  const hit=flashHit(p,damage,()=>{job.clear?.();from?.classList.remove('fightbump');land()})
+  if(hit)anims.push(hit)
+  job.animation={cancel(){anims.forEach(anim=>anim.cancel?.());job.clear?.();from?.classList.remove('fightbump')}}
+  if(!hit)land()
+ }catch{job.clear?.();land()}
 }
 function slide(u,a,p,complete,free=false){
+ if(a==='Shoot'||a==='Fight')return animateAttack(u,a,p,complete)
  if(!['Move','Charge','Withdraw'].includes(a))return animateRoute(u,a,p,complete,free)
  const watchers=alive(!u.e).filter(w=>w.watch)
  if(!watchers.length)return animateRoute(u,a,p,complete,free)
@@ -1044,8 +1152,9 @@ function slide(u,a,p,complete,free=false){
  if(!fire){record('Overwatch held',info);advance();return}
  w.reactionRound=round;w.watch=w.watchFocus=false
  const result=takeHit(u,d)
- log.unshift(w.n+' · Overwatch at '+tileName(q)+' · '+hitLabel(result)+(u.h<=0?' · down':''))
+ log.unshift(displayName(w)+' · Overwatch at '+tileName(q)+' · '+hitLabel(result)+(u.h<=0?' · down':''))
  record('Overwatch shot',{...info,...result,kill:u.h<=0,coverReduction:power(w.t,w.p,q)-d,heightDifference:heights[w.p]-heights[q]})
+ const after=()=>{
  if(u.h<=0){
  const spent=free?0:a==='Withdraw'?2:1
  u.ap-=spent;u.used=true;momentum=null;mode='';paired=false;redCounter=null;view=u
@@ -1054,6 +1163,8 @@ function slide(u,a,p,complete,free=false){
  return
  }
  advance()
+ }
+ flashHit(q,d,after)
  }
  if(w.e)return resolve(true)
  interrupt={u,w,q,d,dest:p,resolve};view=u;render()
@@ -1078,7 +1189,7 @@ function animateRoute(u,a,p,complete,free=false,segment=null){
  const token=document.createElement('div')
  token.className='tile traveller '+(u.e?'enemy':'ally')
  token.style.cssText=tileStyle(u.p)
- token.innerHTML=unitCode(u)+'<span>'+u.h+'♥</span><i style="width:'+56*u.h/hp[u.t]+'%"></i>'
+ token.innerHTML=unitCode(u)+'<span>'+u.h+'♥</span>'
  token.setAttribute('aria-hidden','true')
  grid.append(token)
  const note=app.querySelector('.key')
@@ -1126,7 +1237,7 @@ function enemy(forced=null){
  redCounter=reply?u:null
  busy=true;current=null;view=u;init(u)
  if(!reply){expireWatch(u);expireEntrench(u);reveal(u,'Activation')}
- else log.unshift(u.n+' · Counteraction')
+ else log.unshift(displayName(u)+' · Counteraction')
  render()
  timer=setTimeout(()=>{
   let acted=false;u.decision=null
@@ -1171,7 +1282,7 @@ function preview(v){
 }
 function intel(v){
  const list=['Move','Charge','Withdraw','Fire','Melee']
- return '<section class=intel><b>'+v.n+' · '+(v.used?'NEXT ROUND':'READY')+' · '+ap[v.t]+' AP</b><div class=row>'+list.map(a=>btn(a,"inspectMode('"+a+"')",lens===a?'hot':'')).join('')+'</div><div>Violet = '+(lens.toLowerCase()+' from here on a fresh activation.')+' '+(preview(v).length?'':'No available hexes. ')+(lens==='Fire'&&pin(v)?'Restrained. ':'')+'Select an action to return.</div></section>'
+ return '<section class=intel><b>'+displayName(v)+' · '+(v.used?'NEXT ROUND':'READY')+' · '+ap[v.t]+' AP</b><div class=row>'+list.map(a=>btn(a,"inspectMode('"+a+"')",lens===a?'hot':'')).join('')+'</div><div>Violet = '+(lens.toLowerCase()+' from here on a fresh activation.')+' '+(preview(v).length?'':'No available hexes. ')+(lens==='Fire'&&pin(v)?'Restrained. ':'')+'Select an action to return.</div></section>'
 }
 function tally(r){
  const stats=Object.fromEntries(r.roster.map(u=>[u.name,{...u,dealt:0,taken:0,absorbed:0,saved:0,kills:0,spent:0,reactions:0,passes:0}]))
@@ -1188,18 +1299,22 @@ function tally(r){
 }
 function debrief(){
  const {stats,strikes}=tally(report)
- return '<section class="panel recap"><b>AFTER ACTION · '+round+' ROUNDS · '+(score+'–'+enemyVP+' VP · '+strikes+' STRIKE DAMAGE')+'</b><div style="overflow:auto"><table><thead><tr><th>Unit</th><th>'+stat('HP','HP')+'</th><th>'+stat('Dealt','Dealt')+'</th><th>'+stat('Taken','Taken')+'</th><th>'+stat('Absorbed','SP absorbed')+'</th><th>'+stat('Saved','HP saved')+'</th><th>'+stat('Kills','Kills')+'</th><th>'+stat('Spent','AP used')+'</th><th>'+stat('Counters','Counters')+'</th><th>'+stat('Passes','Passes')+'</th></tr></thead><tbody>'+stats.map(w=>'<tr class="'+w.side+'"><td>'+w.name+'</td><td>'+(w.hp-w.taken)+'/'+w.hp+'</td><td>'+w.dealt+'</td><td>'+w.taken+'</td><td>'+w.absorbed+'</td><td>'+w.saved+'</td><td>'+w.kills+'</td><td>'+w.spent+'</td><td>'+w.reactions+'</td><td>'+w.passes+'</td></tr>').join('')+'</tbody></table></div><p>HP saved counts damage prevented by cover, excluding overkill. Damage counts HP lost. SP absorbed shows shield use separately. AP includes counteractions. Strike damage is environmental.</p></section>'
+ return '<section class="panel recap"><b>AFTER ACTION · '+round+' ROUNDS · '+(score+'–'+enemyVP+' VP · '+strikes+' STRIKE DAMAGE')+'</b><div style="overflow:auto"><table><thead><tr><th>Unit</th><th>'+stat('HP','HP')+'</th><th>'+stat('Dealt','Dealt')+'</th><th>'+stat('Taken','Taken')+'</th><th>'+stat('Absorbed','SP absorbed')+'</th><th>'+stat('Saved','HP saved')+'</th><th>'+stat('Kills','Kills')+'</th><th>'+stat('Spent','AP used')+'</th><th>'+stat('Counters','Counters')+'</th><th>'+stat('Passes','Passes')+'</th></tr></thead><tbody>'+stats.map(w=>'<tr class="'+w.side+'"><td>'+w.class+w.name.slice(-1)+'</td><td>'+(w.hp-w.taken)+'/'+w.hp+'</td><td>'+w.dealt+'</td><td>'+w.taken+'</td><td>'+w.absorbed+'</td><td>'+w.saved+'</td><td>'+w.kills+'</td><td>'+w.spent+'</td><td>'+w.reactions+'</td><td>'+w.passes+'</td></tr>').join('')+'</tbody></table></div><p>HP saved counts damage prevented by cover, excluding overkill. Damage counts HP lost. SP absorbed shows shield use separately. AP includes counteractions. Strike damage is environmental.</p></section>'
 }
 
-const unitCode=w=>types[w.t]+w.n.slice(-1)
-const displayName=w=>w.e?w.n:names[w.t]+' '+w.n.slice(-1)
+function operativeCard(w){
+ const left=w.ap??ap[w.t]
+ return '<div class="card unitcard"><div class=row><b>'+displayName(w)+'</b><strong>'+stat('Cost',''+cost[w.t]+' pts')+'</strong><strong class=ap>'+stat('CardAP',''+left+' AP')+'</strong></div>'+
+ '<span class=role>'+roleText[w.t]+'</span>'+
+ '<small>'+stat('CardHP','HP '+w.h+'/'+hp[w.t])+' · '+stat('CardAP','AP '+left)+' · '+stat('CardMove','Move '+stride(w.t))+' · '+stat('CardRange','Range '+range[w.t])+' · '+stat('CardShot','Shot '+shot[w.t])+' · '+stat('CardMelee','Melee '+hit[w.t])+'<br>Skills: '+skillLine(w.t)+'<br>Action economy: '+stat(economyKey(w.t),economyLabel(w.t))+'</small></div>'
+}
 function scoreboard(){
  const z=control()
  return '<div class="scorebar"><div><b>'+stat('Round','ROUND '+round+' / 6')+'</b>'+(end?'<h2>'+end+'</h2>':'')+'</div><div class=score><span class=mint>'+stat('VP','You '+score+'')+'</span> &nbsp;–&nbsp; <span class=coral>'+stat('VP',''+enemyVP+' Enemy')+'</span></div><div class=goal><b>'+stat('VP',end?'Final score':'Target 7VP')+'</b></div></div>'+
  '<div class=fronts>'+z.map((a,i)=>{
  const owner=a.owner==='Allies'?'Yours':a.owner==='Enemy'?'Enemy':'Unclaimed'
- const pay=end?'Final':a.scorer==='Neutral'?'0 VP':a.scorer==='Enemy'?'Enemy +1 VP':'You +1 VP'
- return '<div class="'+(a.owner==='Allies'?'blue':a.owner==='Enemy'?'red':'')+'"><strong>'+a.name+' <span>'+tileName(goals[i])+'</span></strong><br>'+stat('Claim',owner)+(end?'':' · '+(a.contested?'Contested':pay))+'<br><span>'+stat('PC','PC &nbsp;<i class=mint>'+a.blue+'</i> vs <i class=coral>'+a.red+'</i>')+''+(a.contested&&!end?' · 0 VP':'')+'</span></div>'
+ const pay=end?'Final':a.contested?'Contested':a.scorer==='Enemy'?'Enemy +1 VP':a.scorer==='Allies'?'You +1 VP':''
+ return '<div class="'+(a.owner==='Allies'?'blue':a.owner==='Enemy'?'red':'')+'"><strong>'+a.name+' <span>'+tileName(goals[i])+'</span></strong><br>'+stat('Claim',owner)+(end||!pay?'':' · '+pay)+'<br><span>'+stat('PC','PC &nbsp;<i class=mint>'+a.blue+'</i> vs <i class=coral>'+a.red+'</i>')+'</span></div>'
  }).join('')+'</div>'
 }
 function whySecure(u){
@@ -1207,7 +1322,7 @@ function whySecure(u){
  if(u.rooted&&locked&&!counter)return 'Entrenched · attacks available subject to normal limits. Movement locked.'
  if(counter&&u.rooted)return 'Entrenched · Shoot, Fight or pass. Movement is locked.'
  if(counter)return 'Counteraction · Move one hex, Shoot, Fight'+(u.t===0?', Conceal':'')+' or pass.'
- if(u.t>1)return u.t===3?'Atlas has 0 PC and cannot Secure.':'Anvil contributes 8 PC. Only S and M can Secure.'
+ if(u.t>1)return u.t===3?'XL has 0 PC and cannot Secure.':'L contributes 8 PC. Only S and M can Secure.'
  if(u.claimed.length>=secureLimit(u))return 'Secure limit reached. Your claims stay if you leave.'
 
  if(pressure(u))return 'Cannot Secure while beside an enemy.'
@@ -1226,7 +1341,7 @@ function command(u,v,moves){
  return btn(unitCode(w)+' · '+state,'clickTile('+w.p+')',active?'active':'',!available)
  }).join('')
  if(end)return '<b>DEBRIEF</b><h2>'+alive(false).length+' / '+picks.length+' survived</h2><p>'+alive(false).map(w=>displayName(w)+' · '+w.h+' HP').join('<br>')+'</p>'+btn('Retry mission','start()','hot')
- if(busy)return '<b class=coral>'+(redCounter?'ENEMY COUNTERACTION':paired?'ENEMY GROUP FOLLOW-UP':'ENEMY TURN')+'</b><h2>'+v.n+' · '+types[v.t]+'</h2><p>Enemy activating.'+(v.focus?' ◎ Focused Fire active':'')+'</p>'
+ if(busy)return '<b class=coral>'+(redCounter?'ENEMY COUNTERACTION':paired?'ENEMY GROUP FOLLOW-UP':'ENEMY TURN')+'</b><h2>'+displayName(v)+'</h2><p>Enemy activating.'+(v.focus?' ◎ Focused Fire active':'')+'</p>'
  const inspecting=v!==u
  const blocked=alive(true).filter(w=>protectedFrom(w,u.p)&&dist(w.p,u.p)<=reach(u.t,u.p,w.p)&&clear(u.p,w.p))
  const shieldUI=u.t===3?'<div class=cyan>'+stat('Entrench',u.rooted?(!counter&&!locked?'Entrench expires on activation':'Entrenched · '+u.sp+'/2 SP · movement locked'):counter?'Entrench unavailable during counteraction':u.moved?'Entrench unavailable · already moved':'Entrench · +2 SP · locks movement')+'</div>':''
@@ -1235,16 +1350,17 @@ function command(u,v,moves){
  const focusButton=u.t===1&&!counter?btn('◎ Focused Fire<span>'+(u.focus?'Active':'1 AP')+'</span>',"choose(7)",mode==='Focused Fire'?'hot cloakBtn':'cloakBtn',!legal(u,'Focused Fire').length):''
  const cloakUI=u.t===0?'<div class=cyan>'+stat('Conceal',u.hidden?(counter||locked?'◇ Concealed':'◇ Concealed until activation'):'◇ Conceal · blocks shots at 4+ hexes')+(pressure(u)?' · Cannot hide while engaged.':'')+'</div>':''
  const cloakButton=u.t===0?btn('◇ Conceal<span>1 AP</span>',"choose(6)",mode==='Conceal'?'hot cloakBtn':'cloakBtn',!legal(u,'Conceal').length):''
- return '<b>'+(counter?'COUNTERACTION':paired?'GROUP FOLLOW-UP':locked?'YOUR TURN · ACTIVATING':'YOUR TURN · SELECT UNIT')+'</b><div class=squad>'+list+'</div><div class=row><h2>'+displayName(u)+'</h2><strong class=ap>'+stat('AP',''+u.ap+' AP')+'</strong></div>'+
- '<div class=stats>'+stat('HP',''+u.h+'/'+hp[u.t]+' HP')+' · '+stat('Position',tileName(u.p))+(' · '+stat('PC',''+controlPower(u.t)+' PC'))+' · '+engagement(u)+'</div>'+
+ return '<span class=turnTitle>'+(paired?'Group follow-up':counter?'Counteraction':'Your turn')+'</span><b class=turnState>'+(selfConfirm(mode)?'Confirm':locked?'Activating':'Select unit')+'</b><div class=squad>'+list+'</div>'+operativeCard(u)+
+ '<div class=stats>'+stat('Position',tileName(u.p))+(' · '+stat('PC',''+controlPower(u.t)+' PC'))+' · '+engagement(u)+'</div>'+
  (u.t===2?'<div class=cyan>'+stat('Momentum','Momentum · free movement on kill')+'</div>':'')+shieldUI+focusUI+cloakUI+(u.t===1?'<div class=cyan>'+stat('Reaction',reactionText(u))+'<br>'+stat('Watch',u.watch&&!u.armedThisTurn&&!counter?'◉ Previous watch expires on activation':u.watch?(reactionReady(u)?'◉ Overwatch ready':'◉ Armed for next round')+(u.watchFocus?' · focused':''):'◉ Overwatch')+'</div>':'')+(u.t===0&&!counter?'<div class=cyan>'+stat('Group',paired?'Group follow-up · no chaining':'Group Activation · '+partners(u).length+' eligible at start')+'</div>':'')+
  (u.t>=2&&!counter?'<div class=cyan>'+stat('Attacks','Attacks '+(u.Shoot+u.Fight)+'/'+attackLimit[u.t]+' · Shoot '+u.Shoot+'/2 · Fight '+u.Fight+'/2')+'</div>':'')+
- (inspecting?'<div class=inspect>'+btn('Back to '+displayName(u),'view=current;mode=&quot;&quot;;render()')+'<strong>'+displayName(v)+' · '+types[v.t]+' · '+stat('HP',''+v.h+' HP')+(' · '+stat('PC',''+controlPower(v.t)+' PC'))+'</strong>'+(v.rooted?stat('Entrench','Entrenched · '+v.sp+'/2 SP'):'')+(v.hidden?stat('Conceal','◇ Concealed · shots require 3 hexes or less'):'')+(v.e?intel(v):'')+'</div>':'')+
- '<div id=info>'+(terrainTest?groundText(v.p)+'<br>':'')+stat('Travel','Move '+stride(v.t))+' · '+stat('Range','Range '+range[v.t]+'')+' · '+stat('Shot','Shot '+shot[v.t]+'')+' · '+stat('Fight','Fight '+hit[v.t]+'')+'<br>'+stat('Pressure','Pressure received '+pressure(v)+'/'+res[v.t]+'')+' · '+stat('Applies','Applies '+(v.t+1))+(barricades[v.p]?'<br><span class=cyan>'+(terrainTest?coverLabel(v.p):stat(barricades[v.p][1]===1?'Light':'Heavy',coverLabel(v.p)))+'</span>':'')+'</div>'+
- '<div class=actions>'+moves.map((a,i)=>btn(a+'<span>'+(i===2?2:1)+' AP</span>','choose('+i+')',mode===a?'hot':a==='Secure'?'secure':'',!legal(u,a).length)).join('')+shieldButton+cloakButton+focusButton+(u.t===1&&!counter?btn('◉ Overwatch<span>'+(reactionReady(u)?'1 AP':'Next round · 1 AP')+'</span>',"choose(9)",mode==='Overwatch'?'hot':'',!legal(u,'Overwatch').length):'')+'</div>'+(blocked.length?'<div class=cyan>'+blocked.map(w=>w.n+' concealed · '+dist(u.p,w.p)+' hexes away. Close to 3 to shoot.').join('<br>')+'</div>':'')+
- '<div class=advice>'+(mode==='Overwatch'?(reactionReady(u)?'Confirm on your hex. Reserve one shot for enemy movement.':'Confirm to arm for next round only, until your M activates.'):mode==='Entrench'?'Confirm on your hex. No movement until your next normal activation.':mode==='Focused Fire'?'Select your own hex to spend 1 AP. Shoot or arm Overwatch afterwards.':mode==='Conceal'?'Select your own hex to Conceal for 1 AP.':mode?('Select a highlighted '+(mode==='Secure'?'gold marker for +1 VP.':'hex to '+mode.toLowerCase()+'.')):whySecure(u))+'</div>'+
- '<div class=ends>'+(mode?btn('Cancel','mode=&quot;&quot;;render()'):'')+btn(counter?'Pass counteraction':'End activation','finish()','finish')+'</div>'
+ (inspecting?'<div class=inspect>'+btn('Back to '+displayName(u),'view=current;mode=&quot;&quot;;render()')+operativeCard(v)+'<strong>'+displayName(v)+' · '+stat('CardHP',''+v.h+' HP')+(' · '+stat('PC',''+controlPower(v.t)+' PC'))+'</strong>'+(v.rooted?stat('Entrench','Entrenched · '+v.sp+'/2 SP'):'')+(v.hidden?stat('Conceal','◇ Concealed · shots require 3 hexes or less'):'')+(v.e?intel(v):'')+'</div>':'')+
+ '<div id=info>'+(terrainTest?groundText(v.p)+'<br>':'')+(inspecting?stat('CardMove','Move '+stride(v.t))+' · '+stat('CardRange','Range '+range[v.t])+' · '+stat('CardShot','Shot '+shot[v.t])+' · '+stat('CardMelee','Melee '+hit[v.t])+'<br>':'')+stat('Pressure','Pressure received '+pressure(v)+'/'+res[v.t]+'')+' · '+stat('Applies','Applies '+(v.t+1))+(barricades[v.p]?'<br><span class=cyan>'+stat(terrainTest?'CoverBars':(barricades[v.p][1]===1?'Light':'Heavy'),coverLabel(v.p))+'</span>':'')+'</div>'+
+ '<div class=actions>'+moves.map((a,i)=>btn(a+'<span>'+(i===2?2:1)+' AP</span>','choose('+i+')',mode===a?'hot':a==='Secure'?'secure':'',!legal(u,a).length)).join('')+shieldButton+cloakButton+focusButton+(u.t===1&&!counter?btn('◉ Overwatch<span>'+(reactionReady(u)?'1 AP':'Next round · 1 AP')+'</span>',"choose(9)",mode==='Overwatch'?'hot':'',!legal(u,'Overwatch').length):'')+'</div>'+(blocked.length?'<div class=cyan>'+blocked.map(w=>displayName(w)+' concealed · '+dist(u.p,w.p)+' hexes away. Close to 3 to shoot.').join('<br>')+'</div>':'')+
+ '<div class=advice>'+confirmAdvice(u)+'</div>'+
+ '<div class=ends>'+(selfConfirm(mode)?btn('Confirm','confirmSelf()','hot'):'')+(mode?btn('Cancel','mode=&quot;&quot;;render()'):'')+btn(counter?'Pass counteraction':'End activation','finish()','finish')+'</div>'
 }
+function confirmSelf(){if(!selfConfirm(mode)||!current)return;clickTile(current.p)}
 function clickTile(p){if(travel||busy||end)return;
  if(groupLead)return linkKite(p)
  if(momentum)return takeMomentum(momentum,{a:mode,p},continuePlayer)
@@ -1299,10 +1415,10 @@ function riskText(r){
 function riskPanel(r){
  const alerts=routeAlerts(current,mode,r.p,!!momentum)
  const remaining=Math.max(0,r.hp-r.direct-r.strike)
- return (alerts.length?'<div class=gold>Overwatch · '+alerts.join('<br>')+'</div>':'')+forecast(current,r.p)+'<div class="risk '+r.level+'"><strong>'+tileName(r.p)+' / '+riskNames[r.level]+'</strong>'+(barricades[r.p]?'<div class=cyan>'+coverLabel(r.p)+'</div>':'')+
+ return (alerts.length?'<div class=gold>Overwatch · '+alerts.join('<br>')+'</div>':'')+forecast(current,r.p)+'<div class="risk '+r.level+'"><strong>'+tileName(r.p)+' / '+riskNames[r.level]+'</strong>'+(barricades[r.p]?'<div class=cyan>'+stat(terrainTest?'CoverBars':(barricades[r.p][1]===1?'Light':'Heavy'),coverLabel(r.p))+'</div>':'')+
  '<div>HP '+r.hp+' → '+remaining+' under direct fire + melee'+(r.strike?' and strike':'')+'</div>'+
  '<div>Direct '+r.direct+' · With movement '+r.possible+(r.strike?' · Strike +3':'')+'</div>'+
- r.threats.map(w=>'<div class=source>'+w.name+' ('+w.type+') · '+w.tile+' · '+w.ap+' AP · '+w.direct+' direct'+(w.possible>w.direct?' / '+w.possible+' mobile':'')+'</div>').join('')+
+ r.threats.map(w=>'<div class=source>'+w.type+w.name.slice(-1)+' · '+w.tile+' · '+w.ap+' AP · '+w.direct+' direct'+(w.possible>w.direct?' / '+w.possible+' mobile':'')+'</div>').join('')+
  '<div class=hint>Ready enemies this round. Independent maximums, including melee. Mobile totals include direct damage. '+(r.strike?'Strike hits at round end.':'')+'</div></div>'
 }
 let risks=new Map()
@@ -1314,11 +1430,12 @@ function render(){let u=current,v=view,zone=preview(v),opts=groupLead?partners(g
 const moving=!busy&&!end&&['Move','Charge','Withdraw'].includes(mode)&&u
 risks=new Map()
 if(moving)for(const p of [u.p,...opts])risks.set(p,exposure(u,p))
-app.innerHTML=labGuide()+scoreboard()+(!alive(true).length&&!end?'<p>Opposition eliminated. Take the VP lead before time runs out.</p>':!alive(false).length&&!end?'<p>Squad eliminated. Enemy must take the VP lead.</p>':'')+'<main><section><div class="key">'+(hazard>=0?'<strong class=gold>'+stat('Strike','Strike '+tileName(hazard)+' · 3 damage')+'</strong>':'<span>No strike</span>')+(terrainTest?'<span class=cyan>▏Low · ▏▏Medium · ▏▏▏High</span>':'<span class=cyan>'+stat('Light','▏ Light −1')+' &nbsp; '+stat('Heavy','▏▏ Heavy −2')+'</span>')+'</div><div id=grid>'+tiles.map(p=>{let w=travel?.u.p===p?null:at(p),ok=opts.includes(p),s=tileName(p)+(label(p)?' · '+label(p):'')+(p===hazard?' · Strike':'')+(walls.includes(p)?' · Wall':'')+(w?' · '+w.n+' · '+w.h+' HP'+(' · Point Control '+controlPower(w.t))+' · Pressure '+pressure(w)+'/'+res[w.t]:'')+(zone.includes(p)?' · '+lens:'');const risk=risks.get(p),alerts=ok&&u&&!busy?routeAlerts(u,mode,p,!!momentum):[]
-if(risk)s=riskText(risk)+(w?' · '+w.n:'')+(label(p)?' · '+label(p):'')
+app.innerHTML=labGuide()+scoreboard()+(!alive(true).length&&!end?'<p>Opposition eliminated. A wipe alone never wins. End a round with at least 7 VP and more VP than the enemy.</p>':!alive(false).length&&!end?'<p>Squad eliminated. A wipe alone never wins. The enemy still needs at least 7 VP and a lead at round end.</p>':'')+'<main><section><div class="key">'+(hazard>=0?'<strong class=gold>'+stat('Strike','Strike '+tileName(hazard)+' · 3 damage')+'</strong>':'<span>No strike</span>')+(terrainTest?'<span class=cyan>▏Low · ▏▏Medium · ▏▏▏High</span>':'<span class=cyan>'+stat('Light','▏ Light −1')+' &nbsp; '+stat('Heavy','▏▏ Heavy −2')+'</span>')+'</div><div id=grid>'+tiles.map(p=>{let w=travel?.u.p===p&&!travel.attack?null:at(p),ok=opts.includes(p),s=tileName(p)+(label(p)?' · '+label(p):'')+(p===hazard?' · Strike':'')+(walls.includes(p)?' · Wall':'')+(w?' · '+displayName(w)+' · '+w.h+' HP'+(' · Point Control '+controlPower(w.t))+' · Pressure '+pressure(w)+'/'+res[w.t]:'')+(zone.includes(p)?' · '+lens:'');const risk=risks.get(p),alerts=ok&&u&&!busy?routeAlerts(u,mode,p,!!momentum):[]
+if(risk)s=riskText(risk)+(w?' · '+displayName(w):'')+(label(p)?' · '+label(p):'')
 if(terrainTest){s+=' · '+groundText(p);if(w?.e&&u&&!busy)s+=' · '+detailShot(u,u.p,w,p)}
-if(w?.t===1)s+=' · '+reactionText(w);if(w?.watch)s+=reactionReady(w)?' · Overwatch ready':' · Armed for next round';if(w?.rooted)s+=' · Entrenched · '+w.sp+' SP';if(w?.focus)s+=' · Focused Fire active';if(w?.hidden)s+=' · Concealed · shots require 3 hexes or less';if(barricades[p])s+=' · '+coverLabel(p);if(ok&&groupLead)s+=" · Activate next";else if(ok&&mode==="Entrench")s+=" · Confirm Entrench";else if(ok&&mode==="Focused Fire")s+=" · Confirm Focused Fire";else if(ok&&mode==="Conceal")s+=" · Confirm Conceal";else if(ok&&mode==="Secure")s+=" Secure "+label(p);else if(ok&&w)s+=mode==='Shoot'?' · '+shotHint(u,p):' · Deal '+hit[u.t];const peek=risk?'onmouseenter="showRisk('+p+')" onfocus="showRisk('+p+')" onmouseleave="showRisk('+u.p+')" onblur="showRisk('+u.p+')" ':''
-if(alerts.length)s+=' · Overwatch '+alerts.join(', ');return '<button '+peek+'style="'+tileStyle(p)+'" title="'+s+'" aria-label="'+s+'" class="tile '+(label(p)?'claim'+owners[goals.indexOf(p)]+' ':'')+(walls.includes(p)?'wall ':'')+(zone.includes(p)?'forecast ':'')+(label(p)?'relay ':influence(p)&&!walls.includes(p)?'ring ':'')+(p===hazard?'danger ':'')+(w?(w.e?'enemy ':'ally ')+(w.used?'used ':'')+(w===u?'sel ':''):'')+(ok?'legal ':'')+(risk&&ok?'warning-'+risk.level:'')+'" onclick="clickTile('+p+')">'+(alerts.length?'<b class=owalert>!</b>':'')+badge(p)+coverMark(p)+(w&&label(p)?'<em>'+label(p)[0]+'</em>':'')+(w?(ok&&mode==='Shoot'?'−'+ranged(u.t,u.p,p,!!u.focus):unitCode(w))+(w.rooted?'<b class=cloak>'+w.sp+'SP</b>':'')+(w.watch?'<b class=cloak>'+(reactionReady(w)?'◉':'◌')+'</b>':'')+(w.focus?'<b class=cloak>◎</b>':'')+(w.hidden?'<b class=cloak>◇</b>':'')+'<span>'+w.h+'♥ '+(!w.used?'•':!w.e&&counter&&!w.done?'+':'')+'</span><i style="width:'+56*w.h/hp[w.t]+'%"></i>':(label(p)?label(p)[0]:'')+(risk?({lethal:'!',potential:'~',exposed:'·',quiet:'＋'})[risk.level]:''))+'</button>'}).join('')+'</div><div class=legend><span class=mint>You</span> · <span class=coral>Enemy</span> · White rim = selected · ◉ Overwatch · ◌ Armed for next round · Amber ! = watched route · Grey stripes = wall · ◇ Concealed'+(' · Gold = zone')+'</div><div id=feed>'+log.slice(0,4).join('<br>')+'</div></section><aside class=panel>'+
+if(w?.t===1)s+=' · '+reactionText(w);if(w?.watch)s+=reactionReady(w)?' · Overwatch ready':' · Armed for next round';if(w?.rooted)s+=' · Entrenched · '+w.sp+' SP';if(w?.focus)s+=' · Focused Fire active';if(w?.hidden)s+=' · Concealed · shots require 3 hexes or less';if(barricades[p])s+=' · '+coverLabel(p);if(ok&&groupLead)s+=" · Activate next";else if(ok&&selfConfirm(mode))s+=" · Confirm "+mode;else if(ok&&mode==="Secure")s+=" Secure "+label(p);else if(ok&&w)s+=mode==='Shoot'?' · '+shotHint(u,p):' · Deal '+hit[u.t];const peek=risk?'onmouseenter="showRisk('+p+')" onfocus="showRisk('+p+')" onmouseleave="showRisk('+u.p+')" onblur="showRisk('+u.p+')" ':''
+const confirming=ok&&selfConfirm(mode)&&w===u
+if(alerts.length)s+=' · Overwatch '+alerts.join(', ');return '<button '+peek+'style="'+tileStyle(p)+'" title="'+s+'" aria-label="'+s+'" class="tile '+(label(p)?'claim'+owners[goals.indexOf(p)]+' ':'')+(walls.includes(p)?'wall ':'')+(zone.includes(p)?'forecast ':'')+(label(p)?'relay ':influence(p)&&!walls.includes(p)?'ring ':'')+(p===hazard?'danger ':'')+(w?(w.e?'enemy ':'ally ')+(w.used?'used ':'')+(w===u?'sel ':''):'')+(ok?'legal ':'')+(confirming?'confirming ':'')+(risk&&ok?'warning-'+risk.level:'')+'" onclick="clickTile('+p+')">'+(alerts.length?'<b class=owalert>!</b>':'')+badge(p)+coverMark(p)+(w&&label(p)?'<em>'+label(p)[0]+'</em>':'')+(w?(ok&&mode==='Shoot'?'−'+ranged(u.t,u.p,p,!!u.focus):unitCode(w))+(w.rooted?'<b class=cloak>'+w.sp+'SP</b>':'')+(w.watch?'<b class=cloak>'+(reactionReady(w)?'◉':'◌')+'</b>':'')+(w.focus?'<b class=cloak>◎</b>':'')+(w.hidden?'<b class=cloak>◇</b>':'')+'<span>'+w.h+'♥ '+(!w.used?'•':!w.e&&counter&&!w.done?'+':'')+'</span>':(label(p)?label(p)[0]:'')+(risk?({lethal:'!',potential:'~',exposed:'·',quiet:'＋'})[risk.level]:''))+'</button>'}).join('')+'</div>'+mapKey(false)+'<div class=legend>White rim = selected · ◉ Overwatch · ◌ Armed for next round · Amber ! = watched route · ◇ Concealed</div><div id=feed>'+log.slice(0,4).join('<br>')+'</div></section><aside class=panel>'+
 command(u,v,moves)+(!end&&!busy?(mode==='Shoot'?'<div class=cyan>'+opts.map(p=>shotHint(u,p)).join('<br>')+'</div>':'')+(moving?'<div id=exposure aria-live=polite>'+riskPanel(risks.get(u.p))+'</div>':''):'')+'</aside></main>'+(end?debrief():'')+'<footer><small>• Ready &nbsp; + Counter &nbsp; ♥ HP'+(' &nbsp; Gold rim = objective zone')+'</small>'+btn('Squad &amp; deployment','setup()')+'</footer>'}
 function choose(i){if(interrupt||busy||end||groupLead||momentum||travel)return;mode=['Move','Charge','Withdraw','Shoot','Fight','Secure','Conceal','Focused Fire','Entrench','Overwatch'][i];view=current;render()}
 loadTerrain();refreshLogs();setup()
