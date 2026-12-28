@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name="skirmish-build" content="SK-c69e6bd227db45aea6c2"><meta http-equiv="Content-Security-Policy" content="script-src-elem 'sha256-qPzycXNhdBzCsq1IVKPjXBee4IZ3XZYt/iG2IyKzeGk=' 'sha256-TEHRgPHBpzWwJNNH28noNpj2jlD5yQ2b4wxQ4Gl8s0I='; base-uri 'none'; object-src 'none'"><meta name=viewport content="width=device-width, initial-scale=1"><title>Skirmish · Switchyard</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name="skirmish-build" content="SK-c69e6bd227db45aea6c2"><meta http-equiv="Content-Security-Policy" content="script-src-elem 'sha256-9uZFm+2RoBQvRzv1VmFNeYVRshJsd4eVWrcw0hzNN0M=' 'sha256-TEHRgPHBpzWwJNNH28noNpj2jlD5yQ2b4wxQ4Gl8s0I='; base-uri 'none'; object-src 'none'"><meta name=viewport content="width=device-width, initial-scale=1"><title>Skirmish · Switchyard</title>
 <style>
 *{box-sizing:border-box}body{background:#0a1219;color:#eaf3f4;font:15px/1.45 system-ui;margin:3vh auto;padding:0 3%;max-width:1360px}header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}header{border-bottom:1px solid #344653;padding-bottom:13px}b,small,label{font:bold 12px monospace;letter-spacing:1px;color:#75dfce}h1{font-size:clamp(24px,4vw,42px);letter-spacing:-1px;margin:12px 0 0}p{color:#b4c6ce;margin:8px 0 16px}button{background:#1c303d;border:1px solid #38505e;border-radius:5px;color:inherit;font:600 14px system-ui;padding:10px;cursor:pointer}button:hover,button:focus-visible{outline:2px solid white;z-index:3}button:disabled{opacity:.4;cursor:default}.hot{background:#88ebcb;color:#102622}.panel{padding:18px;background:#111f2a;border:1px solid #2b414e;border-radius:9px}main{display:grid;grid-template-columns:2fr 1fr;gap:18px}#grid{position:relative;aspect-ratio:15/9.814955;container-type:inline-size}
 .tile{--edge:#344d5e;--face:#182d3b;--shape:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);clip-path:var(--shape);isolation:isolate;position:absolute;width:6.5%;height:11.48%;transform:translate(-50%,-50%);border:0;border-radius:0;padding:0;font:700 clamp(10px,1.97cqw,19px) monospace;background:var(--edge)}
@@ -191,14 +191,14 @@ button:disabled{opacity:1;color:#879da9;background:#14212c;border-color:#2b3d49}
 .actions .hot.cloakBtn{color:#eaf3f4;border-color:#88ebcb}
 .labguide{background:#112431;border:1px solid #4d7a78;padding:14px 18px;border-radius:8px;margin:10px 0 14px}.labpeek{font:12px/1.55 system-ui;color:#c8dbe6;background:#112431;border:1px solid #365569;padding:9px 12px;border-radius:8px;margin:7px 0}.tile .altitude,.tile .access{position:absolute;pointer-events:none;color:#e3ccff;font:800 clamp(8px,1.45cqw,12px)/1 monospace;top:9%;left:50%;transform:translateX(-50%);text-shadow:0 1px 2px black}.tile .dug{color:#84ffe1}.tile .access{color:#ffe594;transform:translate(-50%,-50%);font-size:1.7cqw}.tile:has(.altitude) em{left:12%;top:40%}.tile:not(.enemy,.ally,.wall,.legal,.relay,.danger,.forecast):has(.altitude){--face:#392e57}.tile:not(.enemy,.ally,.wall,.legal,.relay,.danger,.forecast):has(.dug){--face:#12433e}.tile:has(.altitude):not(.ally,.enemy) .altitude{top:13%}.missions .hot{border-color:#8ff9d3}.labpeek b{color:#fff}.labguide>b{display:block;font:700 30px/1.2 system-ui;letter-spacing:-1px;color:#eaf3f4}.labguide ul{margin:8px 0 0;padding-left:1.2em;color:#c8dbe6;font:15px/1.45 system-ui;letter-spacing:0}.labguide li{margin:2px 0}
 .tile .altitude{white-space:nowrap;font-family:Arial,sans-serif;font-weight:900;letter-spacing:-.07em;pointer-events:none}.tile .owalert{position:absolute;left:12%;top:35%;font:bold 1em monospace;background:#ffc85d;color:#131b29;border-radius:50%;padding:0 3px}.panel:has([role=alert]){border:2px solid #ffc85d}</style>
-<header><b>◈ &nbsp; SKIRMISH &nbsp; / &nbsp; SWITCHYARD · 0.3.30</b><small><span id="missionName">DOMINATION</span> &nbsp; · &nbsp; OFFLINE</small></header>
+<header><b>◈ &nbsp; SKIRMISH &nbsp; / &nbsp; SWITCHYARD · 0.3.30</b><small><span id="missionName">DOMINATION</span> &nbsp; · &nbsp; PLAYTEST</small></header>
 <div class="row" style="margin:10px 0">
 <details id="archive" style="flex:1"><summary>Battle logs</summary>
 <p id="storageNote"></p><select aria-label="Choose battle" id="match" onchange="showReport()" style="max-width:70vw;padding:8px"></select>
 <button id="exportOld" onclick="downloadLog(historyList[matchBox.value])">Export selected JSON</button>
 <pre id="timeline" style="max-height:210px;overflow:auto;white-space:pre-wrap"></pre></details>
 <button id="exportNow" onclick="downloadLog(historyList[0])" disabled>Export battle log</button></div>
-<div style="margin:8px 0;padding:9px 12px;background:#15232d;border-radius:8px;font-size:14px"><label style="cursor:pointer"><input type="checkbox" id="shareStats" autocomplete="off" style="vertical-align:middle;accent-color:#59dcc0;width:17px;height:17px"> <b>Share gameplay statistics</b></label> · <span id="shareStatus">Off</span><details><summary>What gets shared?</summary>Help balance Switchyard. If enabled, this page sends squad counts and budget at deployment, then the result, rounds, VP and elapsed minutes at battle end or when you return to setup. We keep totals by build, map and result. No player IDs, replays or past logs. Cloudflare processes network details such as your IP to deliver reports. Turn off anytime to stop future sends. Existing totals cannot be separated. Reloading resets sharing to off.</details></div><div id="app"><p id="releaseStatus">Skirmish could not start. Please reload the official playtest at https://bemsthings-art.github.io/skirmish-play/</p></div>
+<div style="margin:8px 0;padding:9px 12px;background:#15232d;border-radius:8px;font-size:14px"><label style="cursor:pointer"><input type="checkbox" id="shareStats" autocomplete="off" style="vertical-align:middle;accent-color:#59dcc0;width:17px;height:17px"> <b>Share gameplay statistics</b></label> · <span id="shareStatus">Off</span><div>Sharing is on by default to help balance Switchyard. Untick to stop sharing. We remember your opt-out in this browser.</div><details><summary>What gets shared?</summary>Help balance Switchyard. If enabled, this page sends squad counts and budget at deployment, then the result, rounds, VP and elapsed minutes at battle end or when you return to setup. We keep totals by build, map and result. No player IDs, replays or past logs. Cloudflare processes network details such as your IP to deliver reports. Turn off anytime to stop future sends. Existing totals cannot be separated. Clearing site data resets your choice.</details></div><div id="app"><p id="releaseStatus">Skirmish could not start. Please reload the official playtest at https://bemsthings-art.github.io/skirmish-play/</p></div>
 <details><summary>Field manual · controls and rules</summary>
 <p>Before battle, select a friendly token or roster button. Choose a green starting hex to move or swap. Reset positions restores squad order. Retry keeps your formation.<br>Select a green unit, then an action and a highlighted hex. Conceal, Focused Fire, Entrench and Overwatch ask you to Confirm in the panel or click your highlighted hex. Switching is free until you spend AP. Select enemies to preview movement, charges, withdrawal, firing lanes and melee. Violet shows capability from their current position, including empty attack hexes. The unit panel shows incoming pressure against resistance. PC means Point Control. The score forecast assumes no further moves or strike casualties. Hover for damage previews. A white rim marks your selected unit. A dot marks a ready unit, + a counteraction. The heart shows remaining HP.</p>
 <p><b>Directional cover</b> Occupy a hex with cyan bars. Barricade size and chassis determine protection. Damage is reduced to a minimum of 1 per shot. Protection extends 60° either side of the marked direction, including the boundary. Flank or rear shots, melee and strikes bypass it. Bars do not block movement or sight. Shoot displays damage on targets. Movement previews account for enemies repositioning around cover.</p><p>Each hex has up to six neighbours. Rows 2, 4, 6 and 8 shift right. Range counts hex steps. Shots crossing a wall interior are blocked. A shot along a wall edge is clear unless both sides are walled. Both sides slide along a legal route to the outlined destination. Shoot draws a short beam to the target. Fight bumps the attacker toward the target. Both flash the hit hex. Your system’s reduced motion setting skips these animations. Move up to 3 hexes (4 for XL) without entering engagement. Charge up to 3, stopping on first contact. Fight separately. Withdraw up to 2 for 2 AP, ending clear. Each operative gets one normal movement action per activation. Charge and Withdraw cannot be combined with another movement action. Counteraction movement stays at one hex. Walls block movement and direct fire. Enemies always block movement. S can pass through any ally, M through S or M, L through S, M or L, and XL through none. Each hex costs one step. Always finish on an empty hex. These rules also apply to Charge, Withdraw and Momentum. Units do not block shots.</p>
@@ -212,13 +212,26 @@ button:disabled{opacity:1;color:#879da9;background:#14212c;border-color:#2b3d49}
  if(location.origin!=='https://bemsthings-art.github.io'||!/^\/skirmish-play\/(index\.html|Skirmish-Domination\.html)?$/.test(location.pathname)||window.top!==window.self)return;
  const box=document.getElementById('shareStats'),status=document.getElementById('shareStatus');
  let active=null;
- box.checked=false;
- function info(){status.textContent=!box.checked?'Off':active?'Sharing this battle':'From next deployment'}
- box.onchange=()=>{if(!box.checked)active=null;info()};
- window.addEventListener('pageshow',()=>{if(!box.checked)active=null;info()});
+ const key='skirmish-play.stats.disabled';
+ let failed=false;
+ function info(){status.textContent=failed?'Off · browser storage unavailable':!box.checked?'Off':active?'Sharing this battle':'On · from next deployment'}
+ function sync(){
+  try{box.checked=!failed&&localStorage.getItem(key)===null}
+  catch{failed=true;box.checked=false}
+  if(!box.checked)active=null;
+  info();
+ }
+ box.onchange=()=>{
+  try{if(box.checked)localStorage.removeItem(key);else localStorage.setItem(key,'1');failed=false}
+  catch{failed=true}
+  sync();
+ };
+ sync();
+ window.addEventListener('pageshow',sync);
+ window.addEventListener('storage',e=>{if(e.key===key||e.key===null)sync()});
  function send(result,data,state){
   try{
-   if(!box.checked)return;
+   if(!box.checked||localStorage.getItem(key)!==null)return;
    fetch('https://skirmish-stats.bemsthings.workers.dev/v1',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',keepalive:true,body:JSON.stringify([result,...data,...state])}).catch(()=>{});
   }catch{}
  }
